@@ -1063,14 +1063,21 @@
       /* ===== Admission Form Logic (Inside Popup) ===== */
       const DEFAULT_FEE = 1500;
       let currentFee = DEFAULT_FEE;
+      let isPayLater = false;
       let appliedCode = "";
 
       const admForm = document.getElementById("admissionForm");
       const codeInput = document.getElementById("code");
       const applyBtn = document.getElementById("applyBtn");
       const priceBox = document.getElementById("priceBox");
+      const paySection = document.getElementById("paySection");
       const submitBtn = document.getElementById("submitBtn");
       const alertBox = document.getElementById("alertBox");
+
+      function updatePayVisibility() {
+        const mustPay = currentFee > 0 && !isPayLater;
+        paySection.classList.toggle("hidden", !mustPay);
+      }
 
       document.querySelectorAll(".copy-btn").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -1095,9 +1102,11 @@
         const raw = (codeInput.value || "").trim();
         if (!raw) {
           currentFee = DEFAULT_FEE;
+          isPayLater = false;
           appliedCode = "";
           priceBox.className = "price-box";
           priceBox.textContent = "পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
+          updatePayVisibility();
           return;
         }
 
@@ -1114,40 +1123,54 @@
 
           if (data && !data.needsBackendHook && typeof data.fee === "number") {
             currentFee = data.fee;
+            isPayLater = Boolean(data.later);
             if (data.valid) {
               appliedCode = raw;
               priceBox.className = "price-box success";
-              priceBox.textContent = data.message || ("কোড সফল! পেমেন্ট করতে হবে: " + data.fee + " Tk");
+              if (isPayLater) {
+                priceBox.textContent = "কোড সফল! এখন ভর্তি হোন, পরে পেমেন্ট করুন (Pay Later)";
+              } else if (currentFee === 0) {
+                priceBox.textContent = "কোড সফল! সম্পূর্ণ ফ্রি ভর্তি (0 Tk)";
+              } else {
+                priceBox.textContent = data.message || ("কোড সফল! পেমেন্ট করতে হবে: " + data.fee + " Tk");
+              }
             } else {
               appliedCode = "";
+              isPayLater = false;
               priceBox.className = "price-box error";
               priceBox.textContent = data.message || ("Promo Code ভুল! পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk");
             }
           } else {
             if (raw.toLowerCase() === "hridoy500") {
               currentFee = 1000;
+              isPayLater = false;
               appliedCode = "Hridoy500";
               priceBox.className = "price-box success";
               priceBox.textContent = "কোড সফল! পেমেন্ট করতে হবে: 1000 Tk";
             } else {
               currentFee = DEFAULT_FEE;
+              isPayLater = false;
               appliedCode = "";
               priceBox.className = "price-box error";
               priceBox.textContent = "Promo Code ভুল! পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
             }
           }
+          updatePayVisibility();
         } catch {
           if (raw.toLowerCase() === "hridoy500") {
             currentFee = 1000;
+            isPayLater = false;
             appliedCode = "Hridoy500";
             priceBox.className = "price-box success";
             priceBox.textContent = "কোড সফল! পেমেন্ট করতে হবে: 1000 Tk";
           } else {
             currentFee = DEFAULT_FEE;
+            isPayLater = false;
             appliedCode = "";
             priceBox.className = "price-box error";
             priceBox.textContent = "Promo Code ভুল! পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
           }
+          updatePayVisibility();
         } finally {
           applyBtn.disabled = false;
           applyBtn.textContent = "Apply Code";
@@ -1164,6 +1187,7 @@
         e.preventDefault();
         alertBox.className = "alert-box";
 
+        const mustPay = currentFee > 0 && !isPayLater;
         const payload = {
           action: "submitAdmission",
           name: document.getElementById("name").value.trim(),
@@ -1173,16 +1197,16 @@
           email: document.getElementById("email").value.trim(),
           code: appliedCode || codeInput.value.trim(),
           fee: currentFee,
-          method: document.getElementById("method").value.trim(),
+          method: mustPay ? document.getElementById("method").value.trim() : "",
           sender: document.getElementById("sender").value.trim(),
-          trx: document.getElementById("trx").value.trim(),
+          trx: mustPay ? document.getElementById("trx").value.trim() : "",
         };
 
         if (!payload.name || !payload.father || !payload.gender || !payload.phone || !payload.email) {
           showAlert("err", "দয়া করে সকল প্রয়োজনীয় (*) তথ্য পূরণ করুন।");
           return;
         }
-        if (currentFee > 0 && (!payload.method || !payload.trx)) {
+        if (mustPay && (!payload.method || !payload.trx)) {
           showAlert("err", "দয়া করে পেমেন্ট মাধ্যম এবং Transaction ID (TrxID) লিখুন।");
           return;
         }
@@ -1207,9 +1231,11 @@
             );
             admForm.reset();
             currentFee = DEFAULT_FEE;
+            isPayLater = false;
             appliedCode = "";
             priceBox.className = "price-box";
             priceBox.textContent = "পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
+            updatePayVisibility();
           } else {
             showAlert("err", (data && data.message) || "ফর্ম জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
           }
@@ -1271,14 +1297,19 @@
 
       function renderPortal(data) {
         const studentName = (data.student && data.student.name) || data.name || "শিক্ষার্থী";
+        const studentStatus = (data.student && data.student.status) || "Verified";
         document.getElementById("welcomeName").textContent = studentName;
         document.getElementById("studentChip").textContent = studentName;
+        const statusPill = document.querySelector(".status-pill");
+        if (statusPill) statusPill.textContent = "✅ " + studentStatus;
 
-        const live = data.liveClasses || data.live || [];
-        const recorded = data.recordedClasses || data.recorded || [];
-        const notes = data.notes || [];
-        const mocks = data.mocks || data.mockTests || [];
-        const notices = data.notices || [];
+        const allClasses = Array.isArray(data.classes) ? data.classes : [];
+        const live = allClasses.filter((c) => c.meetUrl);
+        const recorded = allClasses.filter((c) => c.youtubeUrl || c.youtubeId);
+        const notes = allClasses.filter((c) => c.noteUrl);
+        const mocks = allClasses.filter((c) => c.mockUrl);
+        const notices = Array.isArray(data.notices) ? data.notices : [];
+        const others = Array.isArray(data.others) ? data.others : [];
 
         document.getElementById("cntLive").textContent = live.length + " টি";
         document.getElementById("cntRec").textContent = recorded.length + " টি";
@@ -1288,11 +1319,14 @@
         const liveHtml = (arr) => arr.map((c) => `
           <div class="list-card">
             <div class="list-card-info">
-              <span class="date-pill">${escapeHtml(c.date || c.time || "Live")}</span>
-              <h4>${escapeHtml(c.title || c.topic)}</h4>
-              <p>${escapeHtml(c.desc || c.description || "")}</p>
+              <span class="date-pill">${escapeHtml(c.date || "Live Class")}</span>
+              <h4>${escapeHtml(c.title)}</h4>
             </div>
-            ${c.link ? `<a class="chip-link meet" href="${escapeHtml(c.link)}" target="_blank" rel="noopener noreferrer">🎥 Join Class</a>` : ""}
+            <div class="chip-row" style="margin-top:0;padding-top:0;">
+              ${c.meetUrl ? `<a class="chip-link meet" href="${escapeHtml(c.meetUrl)}" target="_blank" rel="noopener noreferrer">🎥 Join Meet</a>` : ""}
+              ${c.noteUrl ? `<a class="chip-link note" href="${escapeHtml(c.noteUrl)}" target="_blank" rel="noopener noreferrer">📝 Note</a>` : ""}
+              ${c.mockUrl ? `<a class="chip-link mock" href="${escapeHtml(c.mockUrl)}" target="_blank" rel="noopener noreferrer">🏆 Mock</a>` : ""}
+            </div>
           </div>
         `).join("");
 
@@ -1300,7 +1334,7 @@
         const homeLiveEl = document.getElementById("homeLive");
         if (live.length) {
           liveEl.innerHTML = liveHtml(live);
-          homeLiveEl.innerHTML = liveHtml(live.slice(0, 3));
+          homeLiveEl.innerHTML = liveHtml(live.slice(0, 4));
         } else {
           renderEmpty(liveEl, "এই মুহূর্তে কোনো লাইভ ক্লাস নেই");
           renderEmpty(homeLiveEl, "কোনো আসন্ন লাইভ ক্লাস নেই");
@@ -1310,16 +1344,39 @@
         if (recorded.length) {
           recEl.innerHTML = recorded.map((v) => `
             <article class="video-card">
+              ${v.youtubeId ? `
+                <div class="yt-box" data-vid="${escapeHtml(v.youtubeId)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
+                  <img src="https://i.ytimg.com/vi/${escapeHtml(v.youtubeId)}/hqdefault.jpg" alt="${escapeHtml(v.title)}" loading="lazy">
+                  <div class="yt-play"><span>▶</span></div>
+                </div>
+              ` : ""}
               <div class="video-body">
-                <span class="date-pill blue">${escapeHtml(v.date || v.subject || "Recorded")}</span>
+                <span class="date-pill blue">${escapeHtml(v.date || "Recorded")}</span>
                 <h3 class="video-title">${escapeHtml(v.title)}</h3>
                 <div class="chip-row">
-                  ${v.link ? `<a class="chip-link yt" href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer">▶ Watch Video</a>` : ""}
-                  ${v.note ? `<a class="chip-link note" href="${escapeHtml(v.note)}" target="_blank" rel="noopener noreferrer">📝 PDF Note</a>` : ""}
+                  ${v.youtubeUrl ? `<a class="chip-link yt" href="${escapeHtml(v.youtubeUrl)}" target="_blank" rel="noopener noreferrer">▶ YouTube</a>` : ""}
+                  ${v.noteUrl ? `<a class="chip-link note" href="${escapeHtml(v.noteUrl)}" target="_blank" rel="noopener noreferrer">📝 PDF Note</a>` : ""}
+                  ${v.mockUrl ? `<a class="chip-link mock" href="${escapeHtml(v.mockUrl)}" target="_blank" rel="noopener noreferrer">🏆 Mock Test</a>` : ""}
                 </div>
               </div>
             </article>
           `).join("");
+
+          recEl.querySelectorAll(".yt-box").forEach((box) => {
+            const vid = box.getAttribute("data-vid");
+            if (!vid) return;
+            const play = () => {
+              if (box.querySelector("iframe")) return;
+              const iframe = document.createElement("iframe");
+              iframe.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&rel=0";
+              iframe.title = box.getAttribute("aria-label") || "Recorded Class";
+              iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+              iframe.allowFullscreen = true;
+              box.innerHTML = "";
+              box.appendChild(iframe);
+            };
+            box.addEventListener("click", play);
+          });
         } else {
           renderEmpty(recEl, "কোনো রেকর্ডেড ক্লাস পাওয়া যায়নি");
         }
@@ -1329,10 +1386,10 @@
           notesEl.innerHTML = notes.map((n) => `
             <div class="list-card">
               <div class="list-card-info">
-                <span class="date-pill blue">${escapeHtml(n.date || n.subject || "PDF")}</span>
+                <span class="date-pill blue">${escapeHtml(n.date || "PDF Note")}</span>
                 <h4>${escapeHtml(n.title)}</h4>
               </div>
-              ${n.link ? `<a class="chip-link note" href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer">📥 Open Note</a>` : ""}
+              <a class="chip-link note" href="${escapeHtml(n.noteUrl)}" target="_blank" rel="noopener noreferrer">📥 Open PDF Note</a>
             </div>
           `).join("");
         } else {
@@ -1347,7 +1404,7 @@
                 <span class="date-pill amber">${escapeHtml(m.date || "Mock Test")}</span>
                 <h4>${escapeHtml(m.title)}</h4>
               </div>
-              ${m.link ? `<a class="chip-link mock" href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer">🏆 Start Test</a>` : ""}
+              <a class="chip-link mock" href="${escapeHtml(m.mockUrl)}" target="_blank" rel="noopener noreferrer">🏆 Start Mock Test</a>
             </div>
           `).join("");
         } else {
@@ -1358,15 +1415,26 @@
           <div class="notice-card">
             <span class="date-pill">${escapeHtml(n.date || "Notice")}</span>
             <h4>${escapeHtml(n.title)}</h4>
-            <p>${escapeHtml(n.body || n.message || "")}</p>
+            <p>${escapeHtml(n.message || n.body || "")}</p>
           </div>
         `).join("");
 
+        const othersHtml = others.length ? others.map((o) => `
+          <div class="list-card">
+            <div class="list-card-info">
+              <span class="date-pill blue">Resource</span>
+              <h4>${escapeHtml(o.title)}</h4>
+              <p>${escapeHtml(o.description || "")}</p>
+            </div>
+            ${o.link ? `<a class="chip-link note" href="${escapeHtml(o.link)}" target="_blank" rel="noopener noreferrer">🔗 Open Link</a>` : ""}
+          </div>
+        `).join("") : "";
+
         const noticesEl = document.getElementById("noticesList");
         const homeNoticesEl = document.getElementById("homeNotices");
-        if (notices.length) {
-          noticesEl.innerHTML = noticeHtml(notices);
-          homeNoticesEl.innerHTML = noticeHtml(notices.slice(0, 3));
+        if (notices.length || others.length) {
+          noticesEl.innerHTML = noticeHtml(notices) + othersHtml;
+          homeNoticesEl.innerHTML = notices.length ? noticeHtml(notices.slice(0, 3)) : othersHtml;
         } else {
           renderEmpty(noticesEl, "কোনো নোটিশ নেই");
           renderEmpty(homeNoticesEl, "কোনো নোটিশ নেই");
