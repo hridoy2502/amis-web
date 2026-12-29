@@ -1127,10 +1127,8 @@
             if (data.valid) {
               appliedCode = raw;
               priceBox.className = "price-box success";
-              if (isPayLater) {
-                priceBox.textContent = "কোড সফল! এখন ভর্তি হোন, পরে পেমেন্ট করুন (Pay Later)";
-              } else if (currentFee === 0) {
-                priceBox.textContent = "কোড সফল! সম্পূর্ণ ফ্রি ভর্তি (0 Tk)";
+              if (currentFee === 0 || isPayLater) {
+                priceBox.textContent = data.message || "কোড সফল! এখন পেমেন্ট লাগবে না।";
               } else {
                 priceBox.textContent = data.message || ("কোড সফল! পেমেন্ট করতে হবে: " + data.fee + " Tk");
               }
