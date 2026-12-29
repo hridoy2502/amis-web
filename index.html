@@ -366,6 +366,66 @@
   .alert-box.ok { background: #ECFDF5; border: 2px solid #10B981; color: #065F46; }
   .alert-box.err { background: #FEF2F2; border: 2px solid #EF4444; color: #991B1B; }
 
+  /* Animated Green Checkmark Success Screen */
+  .success-screen {
+    text-align: center;
+    padding: 22px 12px 14px;
+    animation: fadeIn 0.25s ease;
+  }
+  .check-wrap {
+    width: 92px; height: 92px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #ECFDF5;
+    display: grid; place-items: center;
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45);
+    animation: checkPulse 1.6s ease-out infinite;
+  }
+  @keyframes checkPulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+    70% { box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+  .check-svg {
+    width: 72px; height: 72px; display: block;
+  }
+  .check-circle {
+    fill: #10B981;
+    transform-origin: center;
+    animation: popCircle 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes popCircle {
+    0% { transform: scale(0); opacity: 0; }
+    70% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .check-tick {
+    fill: none;
+    stroke: #FFFFFF;
+    stroke-width: 5.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 64;
+    stroke-dashoffset: 64;
+    animation: drawTick 0.45s ease-out 0.28s forwards;
+  }
+  @keyframes drawTick {
+    to { stroke-dashoffset: 0; }
+  }
+  .success-screen h3 {
+    font-size: 24px; color: #065F46; margin-bottom: 8px;
+  }
+  .success-wait-pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #FEF9C3; border: 1.5px solid #F59E0B; color: #92400E;
+    padding: 7px 16px; border-radius: 999px;
+    font-size: 14.5px; font-weight: 800; margin: 6px 0 14px;
+  }
+  .success-desc {
+    font-size: 14.5px; color: #334155; max-width: 460px; margin: 0 auto 20px; line-height: 1.65;
+  }
+  .success-desc strong { color: var(--navy); }
+
   .modal-steps {
     margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);
   }
@@ -837,6 +897,24 @@
       </div>
 
       <div class="modal-body">
+        <div id="admissionSuccess" class="success-screen hidden" role="status" aria-live="polite">
+          <div class="check-wrap">
+            <svg class="check-svg" viewBox="0 0 72 72" aria-hidden="true">
+              <circle class="check-circle" cx="36" cy="36" r="34"></circle>
+              <path class="check-tick" d="M21 37.5 L31.5 48 L51.5 26"></path>
+            </svg>
+          </div>
+          <h3>ভর্তি ফর্ম সফলভাবে জমা হয়েছে!</h3>
+          <div class="success-wait-pill" id="successWaitPill">⏳ অনুগ্রহ করে ২৪ ঘণ্টা অপেক্ষা করুন</div>
+          <p class="success-desc" id="successDesc">
+            আপনার পেমেন্ট ও তথ্য সফলভাবে রিসিভ করা হয়েছে। অ্যাডমিন যাচাই করে <strong>আগামী ২৪ ঘণ্টার মধ্যে</strong> আপনার ইমেইলে <strong>WhatsApp গ্রুপ লিংক</strong> এবং <strong>ক্লাস পোর্টাল Key (AMIS_B2_XXXX)</strong> পাঠিয়ে দেবেন।<br><small style="color:#64748B;">(ইমেইলের Inbox ও Spam ফোল্ডার চেক করবেন)</small>
+          </p>
+          <button type="button" id="successDoneBtn" class="btn-primary" style="min-width:200px;">
+            ✅ ঠিক আছে (Done)
+          </button>
+        </div>
+
+        <div id="admissionFormWrap">
         <div class="modal-offer-bar">
           <span>রেগুলার ফি: <span class="strike">1500 Tk</span></span>
           <span>•</span>
@@ -940,6 +1018,7 @@
             <li><span class="step-num">3</span><span>ফর্ম জমা দিন। অ্যাডমিন যাচাই করলেই ইমেইলে <strong>WhatsApp গ্রুপ লিংক</strong> এবং <strong>ক্লাস পোর্টাল Key (AMIS_B2_XXXX)</strong> পেয়ে যাবেন।</span></li>
           </ol>
         </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1031,8 +1110,15 @@
       /* ===== Admission Popup Modal Logic ===== */
       const admissionModal = document.getElementById("admissionModal");
       const closeAdmissionBtn = document.getElementById("closeAdmissionBtn");
+      const admissionFormWrap = document.getElementById("admissionFormWrap");
+      const admissionSuccess = document.getElementById("admissionSuccess");
+      const successWaitPill = document.getElementById("successWaitPill");
+      const successDesc = document.getElementById("successDesc");
+      const successDoneBtn = document.getElementById("successDoneBtn");
 
       function openAdmissionModal() {
+        admissionSuccess.classList.add("hidden");
+        admissionFormWrap.classList.remove("hidden");
         admissionModal.classList.remove("hidden");
         document.body.classList.add("modal-open");
       }
@@ -1045,6 +1131,7 @@
         btn.addEventListener("click", openAdmissionModal);
       });
       closeAdmissionBtn.addEventListener("click", closeAdmissionModal);
+      successDoneBtn.addEventListener("click", closeAdmissionModal);
       admissionModal.addEventListener("click", (e) => {
         if (e.target === admissionModal) closeAdmissionModal();
       });
@@ -1222,11 +1309,7 @@
           const data = await res.json();
 
           if (data && data.ok) {
-            showAlert(
-              "ok",
-              data.message ||
-                "✅ আপনার ভর্তি ফর্ম সফলভাবে জমা হয়েছে! অ্যাডমিন যাচাই করে শীঘ্রই ইমেইলে WhatsApp গ্রুপ লিংক ও ক্লাস পোর্টাল Key পাঠিয়ে দেবেন।"
-            );
+            const wasLater = isPayLater;
             admForm.reset();
             currentFee = DEFAULT_FEE;
             isPayLater = false;
@@ -1234,6 +1317,21 @@
             priceBox.className = "price-box";
             priceBox.textContent = "পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
             updatePayVisibility();
+
+            if (wasLater) {
+              successWaitPill.textContent = "📧 এখনই আপনার ইমেইল চেক করুন";
+              successDesc.innerHTML =
+                "অভিনন্দন! আপনার ভর্তি সম্পন্ন হয়েছে। আপনার ইমেইলে <strong>WhatsApp গ্রুপ লিংক</strong> এবং <strong>ক্লাস পোর্টাল Key (AMIS_B2_XXXX)</strong> পাঠিয়ে দেওয়া হয়েছে।<br><small style=\"color:#64748B;\">(ইমেইলের Inbox ও Spam ফোল্ডার চেক করবেন)</small>";
+            } else {
+              successWaitPill.textContent = "⏳ অনুগ্রহ করে ২৪ ঘণ্টা অপেক্ষা করুন";
+              successDesc.innerHTML =
+                "আপনার পেমেন্ট ও তথ্য সফলভাবে রিসিভ করা হয়েছে। অ্যাডমিন যাচাই করে <strong>আগামী ২৪ ঘণ্টার মধ্যে</strong> আপনার ইমেইলে <strong>WhatsApp গ্রুপ লিংক</strong> এবং <strong>ক্লাস পোর্টাল Key (AMIS_B2_XXXX)</strong> পাঠিয়ে দেবেন।<br><small style=\"color:#64748B;\">(ইমেইলের Inbox ও Spam ফোল্ডার চেক করবেন)</small>";
+            }
+
+            admissionFormWrap.classList.add("hidden");
+            admissionSuccess.classList.remove("hidden");
+            const modalBody = admissionModal.querySelector(".modal-body");
+            if (modalBody) modalBody.scrollTop = 0;
           } else {
             showAlert("err", (data && data.message) || "ফর্ম জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
           }
