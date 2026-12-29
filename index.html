@@ -1296,6 +1296,19 @@
           return;
         }
 
+        // Prevent rapid duplicate submission with the same email from the same browser
+        const normEmail = payload.email.toLowerCase();
+        try {
+          const prev = JSON.parse(localStorage.getItem("amis_submitted_emails") || "[]");
+          if (Array.isArray(prev) && prev.includes(normEmail)) {
+            showAlert(
+              "err",
+              "এই ইমেইল (" + payload.email + ") দিয়ে আগেই ভর্তি ফর্ম জমা দেওয়া হয়েছে! সমস্যা হলে অ্যাডমিনের সাথে WhatsApp-এ যোগাযোগ করুন।"
+            );
+            return;
+          }
+        } catch {}
+
         submitBtn.disabled = true;
         const oldText = submitBtn.textContent;
         submitBtn.textContent = "জমা দেওয়া হচ্ছে...";
@@ -1309,6 +1322,12 @@
           const data = await res.json();
 
           if (data && data.ok) {
+            try {
+              const prev = JSON.parse(localStorage.getItem("amis_submitted_emails") || "[]");
+              const next = Array.isArray(prev) ? prev : [];
+              if (!next.includes(normEmail)) next.push(normEmail);
+              localStorage.setItem("amis_submitted_emails", JSON.stringify(next));
+            } catch {}
             const wasLater = isPayLater;
             admForm.reset();
             currentFee = DEFAULT_FEE;
