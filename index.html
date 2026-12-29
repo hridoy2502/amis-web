@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AMIS B2 Scholarship Batch — Admission</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-dark: #043927;
+      --emerald: #065F46;
+      --emerald-light: #10B981;
+      --navy: #0B1F4B;
+      --blue: #1D4ED8;
+      --gold: #FACC15;
+      --amber: #F59E0B;
+      --crimson: #E11D48;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(11, 31, 75, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.2;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(4, 57, 39, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(250, 204, 21, 0.35);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .portal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+      transition: transform 0.15s ease;
+    }
+    .portal-btn:hover { transform: translateY(-1px); }
+
+    .hero {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(250, 204, 21, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 80%, rgba(16, 185, 129, 0.25), transparent 45%),
+        linear-gradient(135deg, #043927 0%, #0B1F4B 55%, #1E3A8A 100%);
+      color: #fff;
+      padding: 28px 16px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
+    }
+    .hero h1 span {
+      color: var(--gold);
+    }
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 18px;
+      font-size: 15px;
+      color: #E2E8F0;
+    }
+    .offer-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 18px;
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+      font-size: 15px;
+    }
+    .offer-strip .strike {
+      text-decoration: line-through;
+      color: #FCA5A5;
+      font-weight: 600;
+    }
+    .offer-strip .promo-tag {
+      background: var(--gold);
+      color: #0F172A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .feature-pills span {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #F8FAFC;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: -34px auto 40px;
+      padding: 0 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 860px) {
+      .grid-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #F1F5F9;
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: linear-gradient(135deg, #065F46, #10B981);
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .card-header h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .card-header p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1E293B;
+      margin-bottom: 5px;
+    }
+    .field label span.req { color: var(--crimson); }
+    .field small {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #047857;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #F8FAFC;
+      border: 2px solid #CBD5E1;
+      border-radius: 12px;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 520px) {
+      .row-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+    }
+    .promo-row input { flex: 1; }
+    .btn-apply {
+      padding: 0 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1E3A8A, #2563EB);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .btn-apply:hover { opacity: 0.92; }
+
+    .price-box {
+      background: linear-gradient(135deg, #FEF9C3, #FEF08A);
+      border: 2px solid #F59E0B;
+      color: #78350F;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      margin: 14px 0;
+    }
+    .price-box.error {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #991B1B;
+    }
+    .price-box.success {
+      background: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+
+    .pay-box {
+      background: #F0FDF4;
+      border: 2px dashed #10B981;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .pay-title {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #065F46;
+      margin-bottom: 10px;
+    }
+    .pay-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pay-pill {
+      background: #fff;
+      border: 1px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .pay-pill .m-name {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .pay-pill.bkash .m-name { color: #E2136E; }
+    .pay-pill.nagad .m-name { color: #EA580C; }
+    .pay-pill .m-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .copy-btn {
+      margin-top: 2px;
+      align-self: flex-start;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #E2E8F0; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #059669 0%, #047857 50%, #065F46 100%);
+      color: #fff;
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-submit:hover { transform: translateY(-1px); }
+    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .alert-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .alert-box.show { display: block; }
+    .alert-box.ok {
+      background: #ECFDF5;
+      border: 2px solid #10B981;
+      color: #065F46;
+    }
+    .alert-box.err {
+      background: #FEF2F2;
+      border: 2px solid #EF4444;
+      color: #991B1B;
+    }
+
+    .mentor-card {
+      background: linear-gradient(145deg, #0B1F4B, #1E3A8A);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .mentor-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .mentor-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--gold);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .mentor-name {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .mentor-role {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .mentor-bio {
+      font-size: 14px;
+      color: #E2E8F0;
+      margin-bottom: 14px;
+    }
+    .yt-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #DC2626;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #334155;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #EFF6FF;
+      color: var(--blue);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .demo-section {
+      margin-top: 28px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-head h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .section-head p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .demo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 960px) {
+      .demo-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .demo-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .yt-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0F172A;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .yt-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .yt-box:hover img { transform: scale(1.03); }
+    .yt-play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: rgba(15, 23, 42, 0.28);
+    }
+    .yt-play span {
+      width: 56px;
+      height: 40px;
+      border-radius: 12px;
+      background: #DC2626;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+    }
+    .yt-dur {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(0, 0, 0, 0.82);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .yt-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .demo-body {
+      padding: 12px 14px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .demo-badge {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      color: #065F46;
+    }
+    .demo-title {
+      font-family: 'Baloo Da 2', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 16px 36px;
+      color: var(--muted);
+      font-size: 13.5px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    footer a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="https://yt3.googleusercontent.com/okadZD_ESDwkyI7E4OKD1rePI-R0C9afymytiknjtKhFeYWQlvYv0gdOo1Y_XpJROEEvlLTS8w=s900-c-k-c0x00ffffff-no-rj" alt="Explore Pakistan BD Logo">
+        <div>
+          <div class="brand-title">AMIS B2 Batch</div>
+          <div class="brand-sub">Explore Pakistan BD</div>
+        </div>
+      </a>
+      <a class="portal-btn" href="/class">
+        🎓 ক্লাস পোর্টাল (Login)
+      </a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="hero-pill">🇵🇰🇧🇩 Allama Muhammad Iqbal Scholarship 2026 • Batch 2</div>
+      <h1>স্কলারশিপ ব্যাচ ভর্তি ফর্ম — <span>AMIS B2</span></h1>
+      <p class="hero-desc">
+        Verbal Reasoning, Analytical &amp; Logical Reasoning, Computer Science, General Knowledge এবং নিয়মিত Mock Test সহ সম্পূর্ণ গাইডলাইন।
+      </p>
+      <div class="offer-strip">
+        <span>রেগুলার ফি: <span class="strike">1500 Tk</span></span>
+        <span>•</span>
+        <span>Promo Code <span class="promo-tag">Hridoy500</span> ব্যবহার করলে মাত্র <strong>1000 Tk</strong>!</span>
+      </div>
+      <div class="feature-pills">
+        <span>🎥 Live &amp; Recorded Class</span>
+        <span>📝 Class Notes (PDF)</span>
+        <span>🏆 Weekly Mock Test</span>
+        <span>💬 Private WhatsApp Group</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="grid-layout">
+
+      <section class="card">
+        <div class="card-header">
+          <div class="card-icon">📝</div>
+          <div>
+            <h2>ভর্তি ফর্ম পূরণ করুন</h2>
+            <p>সঠিক তথ্য ও পেমেন্ট TrxID দিয়ে ফর্ম সাবমিট করুন</p>
+          </div>
+        </div>
+
+        <form id="admissionForm" novalidate="">
+          <div class="field">
+            <label for="name">শিক্ষার্থীর পূর্ণ নাম (Full Name) <span class="req">*</span></label>
+            <input id="name" name="name" placeholder="যেমন: Md. Rahim Uddin" required>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="father">পিতার নাম (Father's Name) <span class="req">*</span></label>
+              <input id="father" name="father" placeholder="Father's name" required>
+            </div>
+            <div class="field">
+              <label for="gender">লিঙ্গ (Gender) <span class="req">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">সিলেক্ট করুন</option>
+                <option value="Male">Male (পুরুষ)</option>
+                <option value="Female">Female (নারী)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="phone">WhatsApp নম্বর <span class="req">*</span></label>
+              <input id="phone" name="phone" type="tel" placeholder="01XXXXXXXXX" required>
+              <small>এই নম্বর দিয়েই WhatsApp গ্রুপে join request দিবেন।</small>
+            </div>
+            <div class="field">
+              <label for="email">ইমেইল (Email) <span class="req">*</span></label>
+              <input id="email" name="email" type="email" placeholder="you@gmail.com" required>
+              <small>এই ইমেইলেই ক্লাস Key ও গ্রুপ লিংক যাবে।</small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="code">Promo Code (যদি থাকে — যেমন: Hridoy500)</label>
+            <div class="promo-row">
+              <input id="code" name="code" placeholder="Promo code লিখুন (optional)">
+              <button type="button" class="btn-apply" id="applyBtn">Apply Code</button>
+            </div>
+          </div>
+
+          <div id="priceBox" class="price-box">
+            পেমেন্ট করতে হবে: 1500 Tk
+          </div>
+
+          <div id="paySection" class="pay-box">
+            <div class="pay-title">💳 Send Money করুন (Personal)</div>
+            <div class="pay-methods">
+              <div class="pay-pill bkash">
+                <span class="m-name">bKash Personal</span>
+                <span class="m-num" id="bkashNum">01628757860</span>
+                <button type="button" class="copy-btn" data-copy="01628757860">কপি করুন</button>
+              </div>
+              <div class="pay-pill nagad">
+                <span class="m-name">Nagad Personal</span>
+                <span class="m-num" id="nagadNum">01628757860</span>
+                <button type="button" class="copy-btn" data-copy="01628757860">কপি করুন</button>
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="method">পেমেন্ট মাধ্যম <span class="req">*</span></label>
+                <select id="method" name="method">
+                  <option value="">bKash / Nagad সিলেক্ট করুন</option>
+                  <option value="bKash">bKash</option>
+                  <option value="Nagad">Nagad</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="sender">যে নম্বর থেকে পাঠিয়েছেন</label>
+                <input id="sender" name="sender" type="tel" placeholder="Sender number">
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label for="trx">Transaction ID (TrxID) <span class="req">*</span></label>
+              <input id="trx" name="trx" placeholder="যেমন: BJK78X912P">
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit">
+            ✅ ভর্তি ফর্ম জমা দিন (Submit)
+          </button>
+        </form>
+        <div id="alertBox" class="alert-box" role="alert"></div>
+      </section>
+
+      <aside>
+        <div class="mentor-card">
+          <div class="mentor-top">
+            <img class="mentor-img" src="https://yt3.googleusercontent.com/okadZD_ESDwkyI7E4OKD1rePI-R0C9afymytiknjtKhFeYWQlvYv0gdOo1Y_XpJROEEvlLTS8w=s900-c-k-c0x00ffffff-no-rj" alt="Md Hridoy Hossain — Explore Pakistan BD">
+            <div>
+              <div class="mentor-name">Md Hridoy Hossain</div>
+              <div class="mentor-role">CEO of the Platform • Explore Pakistan BD</div>
+            </div>
+          </div>
+          <p class="mentor-bio">
+            পাকিস্তানের Allama Muhammad Iqbal Scholarship পরীক্ষার সম্পূর্ণ প্রস্তুতি, লাইভ ক্লাস, নোটস ও মক টেস্ট নিয়ে সাজানো আমাদের AMIS B2 স্পেশাল ব্যাচ। সব আপডেট পেতে Facebook Profile-এ Follow ও YouTube Channel-এ Subscribe করুন!
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <a class="yt-link-btn" style="background:#16A34A;" href="https://wa.me/8801628757860" target="_blank" rel="noopener noreferrer">
+              💬 WhatsApp: +8801628757860
+            </a>
+            <a class="yt-link-btn" href="https://www.youtube.com/@explorepakistanbd" target="_blank" rel="noopener noreferrer">
+              ▶ Subscribe YouTube
+            </a>
+            <a class="yt-link-btn" style="background:#1877F2;" href="https://www.facebook.com/md.hridoy.hossain.732202/" target="_blank" rel="noopener noreferrer">
+              📘 Follow Facebook
+            </a>
+            <a class="yt-link-btn" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);" href="https://www.instagram.com/mdhridoyhossain616/" target="_blank" rel="noopener noreferrer">
+              📸 Instagram
+            </a>
+            <a class="yt-link-btn" style="background:#0A66C2;" href="https://www.linkedin.com/in/md-hridoy-hossain-78335926a/" target="_blank" rel="noopener noreferrer">
+              💼 LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6);">📌</div>
+            <div>
+              <h2>ভর্তি হওয়ার নিয়ম</h2>
+              <p>মাত্র ৩টি সহজ ধাপে ভর্তি সম্পন্ন করুন</p>
+            </div>
+          </div>
+          <ol class="steps-list">
+            <li><span class="step-num">1</span><span>Promo code <strong>Hridoy500</strong> দিয়ে Apply করুন (ফি হয়ে যাবে 1000 Tk)।</span></li>
+            <li><span class="step-num">2</span><span>bKash বা Nagad নম্বরে <strong>Send Money</strong> করে Transaction ID কপি করুন।</span></li>
+            <li><span class="step-num">3</span><span>ফর্ম জমা দিন। অ্যাডমিন যাচাই করলেই ইমেইলে <strong>WhatsApp গ্রুপ লিংক</strong> এবং <strong>ক্লাস পোর্টাল Key (AMIS_B2_XXXX)</strong> পেয়ে যাবেন।</span></li>
+          </ol>
+        </div>
+      </aside>
+
+    </div>
+
+    <section class="demo-section">
+      <div class="section-head">
+        <div>
+          <h2>🎬 Previous Batch Demo Classes</h2>
+          <p>আগের ব্যাচের কিছু ফ্রি ডেমো ক্লাস দেখে নিন — ভর্তি হওয়ার আগেই ক্লাসের মান যাচাই করুন</p>
+        </div>
+      </div>
+      <div class="demo-grid" id="demoGrid">
+        <article class="demo-card">
+          <div class="yt-box" data-vid="N2rVwDpuKGc" role="button" tabindex="0" aria-label="Play Mock Test #06 | Logical Reasoning Part Solve">
+            <img src="https://i.ytimg.com/vi/N2rVwDpuKGc/hqdefault.jpg" alt="Mock Test #06 | Logical Reasoning Part Solve" loading="lazy">
+            <div class="yt-play"><span>▶</span></div>
+            <div class="yt-dur">21:55</div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Mock Test Solve</span>
+            <h3 class="demo-title">Mock Test #06 | Logical Reasoning Part Solve</h3>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="yt-box" data-vid="xaeA26NLUk0" role="button" tabindex="0" aria-label="Play Verbal Reasoning Class | Level 2 Preparation Bangla">
+            <img src="https://i.ytimg.com/vi/xaeA26NLUk0/hqdefault.jpg" alt="Verbal Reasoning Class | Level 2 Preparation Bangla" loading="lazy">
+            <div class="yt-play"><span>▶</span></div>
+            <div class="yt-dur">32:46</div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Verbal Reasoning</span>
+            <h3 class="demo-title">Verbal Reasoning Class | Level 2 Preparation Bangla</h3>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="yt-box" data-vid="8dnlTz0-jMc" role="button" tabindex="0" aria-label="Play Computer Science Class | Level 1 Preparation Bangla">
+            <img src="https://i.ytimg.com/vi/8dnlTz0-jMc/hqdefault.jpg" alt="Computer Science Class | Level 1 Preparation Bangla" loading="lazy">
+            <div class="yt-play"><span>▶</span></div>
+            <div class="yt-dur">09:58</div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Computer Science</span>
+            <h3 class="demo-title">Computer Science Class | Level 1 Preparation Bangla</h3>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="yt-box" data-vid="X6oyhRqxrMM" role="button" tabindex="0" aria-label="Play General Knowledge Class | Level 1 Preparation Bangla">
+            <img src="https://i.ytimg.com/vi/X6oyhRqxrMM/hqdefault.jpg" alt="General Knowledge Class | Level 1 Preparation Bangla" loading="lazy">
+            <div class="yt-play"><span>▶</span></div>
+            <div class="yt-dur">15:53</div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">General Knowledge</span>
+            <h3 class="demo-title">General Knowledge Class | Level 1 Preparation Bangla</h3>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="yt-box" data-vid="kZ44mTKEqfE" role="button" tabindex="0" aria-label="Play Level 3 Special Recorded Class | Preparation Bangla">
+            <img src="https://i.ytimg.com/vi/kZ44mTKEqfE/hqdefault.jpg" alt="Level 3 Special Recorded Class | Preparation Bangla" loading="lazy">
+            <div class="yt-play"><span>▶</span></div>
+            <div class="yt-dur">1:20:56</div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Recorded Class</span>
+            <h3 class="demo-title">Level 3 Special Recorded Class | Preparation Bangla</h3>
+          </div>
+        </article>
+        <article class="demo-card">
+          <div class="yt-box" data-vid="PdB8JP7icFU" role="button" tabindex="0" aria-label="Play Allama Iqbal Scholarship Full Syllabus &amp; Sample Questions">
+            <img src="https://i.ytimg.com/vi/PdB8JP7icFU/hqdefault.jpg" alt="Allama Iqbal Scholarship Full Syllabus &amp; Sample Questions" loading="lazy">
+            <div class="yt-play"><span>▶</span></div>
+            <div class="yt-dur">13:06</div>
+          </div>
+          <div class="demo-body">
+            <span class="demo-badge">Syllabus Guide</span>
+            <h3 class="demo-title">Allama Iqbal Scholarship Full Syllabus &amp; Sample Questions</h3>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>AMIS B2 Scholarship Batch</strong> • Explore Pakistan BD • Md Hridoy Hossain (CEO of the Platform)</p>
+    <p style="margin-top:4px;">
+      Special Contact with Admin — Email: <a href="mailto:mdhridoyhossain617@gmail.com">mdhridoyhossain617@gmail.com</a> •
+      WhatsApp: <a href="https://wa.me/8801628757860" target="_blank" rel="noopener noreferrer">+8801628757860</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("page") === "class") {
+        window.location.replace("/class");
+        return;
+      }
+
+      const DEFAULT_FEE = 1500;
+      let currentFee = DEFAULT_FEE;
+      let appliedCode = "";
+
+      const form = document.getElementById("admissionForm");
+      const codeInput = document.getElementById("code");
+      const applyBtn = document.getElementById("applyBtn");
+      const priceBox = document.getElementById("priceBox");
+      const submitBtn = document.getElementById("submitBtn");
+      const alertBox = document.getElementById("alertBox");
+
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const num = btn.getAttribute("data-copy") || "01628757860";
+          try {
+            await navigator.clipboard.writeText(num);
+          } catch {
+            const ta = document.createElement("textarea");
+            ta.value = num;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+          }
+          const old = btn.textContent;
+          btn.textContent = "কপি হয়েছে ✓";
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+      });
+
+      document.querySelectorAll("#demoGrid .yt-box").forEach((box) => {
+        const vid = box.getAttribute("data-vid");
+        if (!vid) return;
+        const play = () => {
+          if (box.querySelector("iframe")) return;
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&rel=0";
+          iframe.title = box.getAttribute("aria-label") || "Demo Class Video";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.allowFullscreen = true;
+          box.innerHTML = "";
+          box.appendChild(iframe);
+        };
+        box.addEventListener("click", play);
+        box.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            play();
+          }
+        });
+      });
+
+      applyBtn.addEventListener("click", async () => {
+        const raw = (codeInput.value || "").trim();
+        if (!raw) {
+          currentFee = DEFAULT_FEE;
+          appliedCode = "";
+          priceBox.className = "price-box";
+          priceBox.textContent = "পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
+          return;
+        }
+
+        applyBtn.disabled = true;
+        applyBtn.textContent = "Checking...";
+
+        try {
+          const res = await fetch("/api/apps-script", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "checkPromo", code: raw }),
+          });
+          const data = await res.json();
+
+          if (data && !data.needsBackendHook && typeof data.fee === "number") {
+            currentFee = data.fee;
+            if (data.valid) {
+              appliedCode = raw;
+              priceBox.className = "price-box success";
+              priceBox.textContent = data.message || ("কোড সফল! পেমেন্ট করতে হবে: " + data.fee + " Tk");
+            } else {
+              appliedCode = "";
+              priceBox.className = "price-box error";
+              priceBox.textContent = data.message || ("Promo Code ভুল! পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk");
+            }
+          } else {
+            if (raw.toLowerCase() === "hridoy500") {
+              currentFee = 1000;
+              appliedCode = "Hridoy500";
+              priceBox.className = "price-box success";
+              priceBox.textContent = "কোড সফল! পেমেন্ট করতে হবে: 1000 Tk";
+            } else {
+              currentFee = DEFAULT_FEE;
+              appliedCode = "";
+              priceBox.className = "price-box error";
+              priceBox.textContent = "Promo Code ভুল! পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
+            }
+          }
+        } catch {
+          if (raw.toLowerCase() === "hridoy500") {
+            currentFee = 1000;
+            appliedCode = "Hridoy500";
+            priceBox.className = "price-box success";
+            priceBox.textContent = "কোড সফল! পেমেন্ট করতে হবে: 1000 Tk";
+          } else {
+            currentFee = DEFAULT_FEE;
+            appliedCode = "";
+            priceBox.className = "price-box error";
+            priceBox.textContent = "Promo Code ভুল! পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
+          }
+        } finally {
+          applyBtn.disabled = false;
+          applyBtn.textContent = "Apply Code";
+        }
+      });
+
+      function showAlert(type, msg) {
+        alertBox.className = "alert-box show " + type;
+        alertBox.textContent = msg;
+        alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        alertBox.className = "alert-box";
+
+        const payload = {
+          action: "submitAdmission",
+          name: document.getElementById("name").value.trim(),
+          father: document.getElementById("father").value.trim(),
+          gender: document.getElementById("gender").value.trim(),
+          phone: document.getElementById("phone").value.trim(),
+          email: document.getElementById("email").value.trim(),
+          code: appliedCode || codeInput.value.trim(),
+          fee: currentFee,
+          method: document.getElementById("method").value.trim(),
+          sender: document.getElementById("sender").value.trim(),
+          trx: document.getElementById("trx").value.trim(),
+        };
+
+        if (!payload.name || !payload.father || !payload.gender || !payload.phone || !payload.email) {
+          showAlert("err", "দয়া করে সকল প্রয়োজনীয় (*) তথ্য পূরণ করুন।");
+          return;
+        }
+        if (currentFee > 0 && (!payload.method || !payload.trx)) {
+          showAlert("err", "দয়া করে পেমেন্ট মাধ্যম এবং Transaction ID (TrxID) লিখুন।");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        const oldText = submitBtn.textContent;
+        submitBtn.textContent = "জমা দেওয়া হচ্ছে...";
+
+        try {
+          const res = await fetch("/api/apps-script", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json();
+
+          if (data && data.ok) {
+            showAlert(
+              "ok",
+              data.message ||
+                "✅ আপনার ভর্তি ফর্ম সফলভাবে জমা হয়েছে! অ্যাডমিন যাচাই করে শীঘ্রই ইমেইলে WhatsApp গ্রুপ লিংক ও ক্লাস পোর্টাল Key পাঠিয়ে দেবেন।"
+            );
+            form.reset();
+            currentFee = DEFAULT_FEE;
+            appliedCode = "";
+            priceBox.className = "price-box";
+            priceBox.textContent = "পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
+          } else {
+            showAlert(
+              "err",
+              (data && data.message) || "ফর্ম জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
+            );
+          }
+        } catch {
+          showAlert("err", "ইন্টারনেট বা সার্ভার সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = oldText;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
