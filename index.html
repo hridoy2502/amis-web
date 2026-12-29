@@ -3,690 +3,844 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AMIS B2 Scholarship Batch — Admission</title>
+  <title>AMIS B2 Class Portal — Explore Pakistan BD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --emerald-dark: #043927;
-      --emerald: #065F46;
-      --emerald-light: #10B981;
-      --navy: #0B1F4B;
-      --blue: #1D4ED8;
-      --gold: #FACC15;
-      --amber: #F59E0B;
-      --crimson: #E11D48;
-      --bg: #F1F5F9;
-      --card: #FFFFFF;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
-      --radius: 18px;
-      --shadow: 0 12px 32px rgba(11, 31, 75, 0.12);
-    }
+  :root {
+    --emerald-dark: #043927;
+    --emerald: #065F46;
+    --emerald-mid: #059669;
+    --emerald-light: #10B981;
+    --navy: #0B1F4B;
+    --blue: #1D4ED8;
+    --blue-soft: #EFF6FF;
+    --gold: #FACC15;
+    --amber: #D97706;
+    --crimson: #E11D48;
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --text: #0F172A;
+    --muted: #475569;
+    --border: #E2E8F0;
+    --radius: 18px;
+    --shadow: 0 10px 28px rgba(11, 31, 75, 0.08);
+  }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
 
-    body {
-      font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
+  body {
+    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
 
-    h1, h2, h3, .display-font {
-      font-family: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.2;
-    }
+  h1, h2, h3, .display-font {
+    font-family: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;
+    line-height: 1.22;
+  }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(4, 57, 39, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid rgba(250, 204, 21, 0.35);
-      padding: 10px 16px;
-    }
-    .topbar-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #fff;
-    }
-    .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: #fff;
-      flex-shrink: 0;
-    }
-    .brand-title {
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 18px;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: 0.2px;
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--gold);
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-    .portal-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--gold);
-      color: #0F172A;
-      font-weight: 700;
-      font-size: 13px;
-      text-decoration: none;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
-      transition: transform 0.15s ease;
-    }
-    .portal-btn:hover { transform: translateY(-1px); }
+  .hidden { display: none !important; }
+  body.modal-open { overflow: hidden; }
 
-    .hero {
-      background:
-        radial-gradient(circle at 12% 20%, rgba(250, 204, 21, 0.18), transparent 40%),
-        radial-gradient(circle at 88% 80%, rgba(16, 185, 129, 0.25), transparent 45%),
-        linear-gradient(135deg, #043927 0%, #0B1F4B 55%, #1E3A8A 100%);
-      color: #fff;
-      padding: 28px 16px 56px;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero-inner {
-      max-width: 1040px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(250, 204, 21, 0.16);
-      border: 1px solid rgba(250, 204, 21, 0.55);
-      color: var(--gold);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      font-size: clamp(26px, 5vw, 42px);
-      font-weight: 800;
-      margin-bottom: 10px;
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.35);
-    }
-    .hero h1 span {
-      color: var(--gold);
-    }
-    .hero-desc {
-      max-width: 660px;
-      margin: 0 auto 18px;
-      font-size: 15px;
-      color: #E2E8F0;
-    }
-    .offer-strip {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 10px 18px;
-      border-radius: 14px;
-      backdrop-filter: blur(8px);
-      font-size: 15px;
-    }
-    .offer-strip .strike {
-      text-decoration: line-through;
-      color: #FCA5A5;
-      font-weight: 600;
-    }
-    .offer-strip .promo-tag {
-      background: var(--gold);
-      color: #0F172A;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 8px;
-      letter-spacing: 0.5px;
-    }
-    .feature-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 18px;
-    }
-    .feature-pills span {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #F8FAFC;
-    }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand-logo {
+    width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--gold); background: #fff; flex-shrink: 0;
+  }
+  .brand-logo.sm { width: 36px; height: 36px; }
+  .brand-title {
+    font-family: 'Baloo Da 2', sans-serif; font-size: 18px; font-weight: 800; color: #fff;
+  }
+  .brand-title.dark { color: var(--navy); }
+  .brand-sub {
+    font-size: 11px; color: var(--gold); font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase;
+  }
+  .brand-sub.dark { color: var(--emerald); }
 
-    .container {
-      max-width: 1040px;
-      margin: -34px auto 40px;
-      padding: 0 16px;
-      position: relative;
-      z-index: 10;
-    }
+  .btn-primary, .btn-gold, .btn-blue, .btn-outline, .btn-danger {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 18px; border-radius: 13px; font-family: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer;
+    border: 0; transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+  .btn-primary:hover, .btn-gold:hover, .btn-blue:hover { transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  .full { width: 100%; }
 
-    .grid-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-    @media (min-width: 860px) {
-      .grid-layout {
-        grid-template-columns: 1.15fr 0.85fr;
-        align-items: start;
-      }
-    }
+  .btn-primary {
+    background: linear-gradient(90deg, #059669, #047857);
+    color: #fff; box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
+  }
+  .btn-gold {
+    background: linear-gradient(90deg, #FACC15, #F59E0B);
+    color: #0F172A; box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+  }
+  .btn-blue {
+    background: linear-gradient(90deg, #1D4ED8, #2563EB);
+    color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+  }
+  .btn-outline {
+    background: #fff; color: var(--navy); border: 1.5px solid #CBD5E1; font-size: 14px; padding: 9px 14px;
+  }
+  .btn-outline:hover { background: #F8FAFC; }
 
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
+  .pub-header {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(4, 57, 39, 0.96); backdrop-filter: blur(10px);
+    border-bottom: 2px solid rgba(250, 204, 21, 0.35);
+    padding: 10px 16px;
+  }
+  .pub-header-inner {
+    max-width: 1080px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .cta-pill {
+    padding: 8px 14px; border-radius: 999px; background: var(--gold); color: #0F172A;
+    font-family: inherit; font-weight: 800; font-size: 13px; text-decoration: none; white-space: nowrap;
+    border: 0; cursor: pointer; box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
+    transition: transform 0.14s ease;
+  }
+  .cta-pill:hover { transform: translateY(-1px); }
 
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 2px solid #F1F5F9;
-    }
-    .card-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      background: linear-gradient(135deg, #065F46, #10B981);
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .card-header h2 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-    .card-header p {
-      font-size: 13px;
-      color: var(--muted);
-    }
+  .login-hero {
+    background:
+      radial-gradient(circle at 12% 20%, rgba(250, 204, 21, 0.18), transparent 40%),
+      radial-gradient(circle at 88% 80%, rgba(16, 185, 129, 0.25), transparent 45%),
+      linear-gradient(135deg, #043927 0%, #0B1F4B 55%, #1E3A8A 100%);
+    color: #fff; padding: 28px 16px 54px; text-align: center;
+  }
+  .login-hero-inner { max-width: 820px; margin: 0 auto; }
+  .hero-badge {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    background: rgba(250, 204, 21, 0.16); border: 1px solid rgba(250, 204, 21, 0.5);
+    color: var(--gold); font-size: 13px; font-weight: 700; margin-bottom: 12px;
+  }
+  .login-hero h1 { font-size: clamp(25px, 4.8vw, 40px); font-weight: 800; margin-bottom: 8px; }
+  .login-hero h1 span { color: var(--gold); }
+  .hero-sub { font-size: 15px; color: #E2E8F0; max-width: 600px; margin: 0 auto; }
 
-    .field { margin-bottom: 14px; }
-    .field label {
-      display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: #1E293B;
-      margin-bottom: 5px;
-    }
-    .field label span.req { color: var(--crimson); }
-    .field small {
-      display: block;
-      margin-top: 4px;
-      font-size: 12px;
-      color: #047857;
-      font-weight: 600;
-    }
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-family: inherit;
-      color: var(--text);
-      background: #F8FAFC;
-      border: 2px solid #CBD5E1;
-      border-radius: 12px;
-      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
-    }
-    input:focus, select:focus {
-      outline: none;
-      background: #fff;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-    }
+  .login-main {
+    max-width: 1080px; margin: -34px auto 48px; padding: 0 16px; position: relative; z-index: 10;
+  }
+  .login-grid {
+    display: grid; grid-template-columns: 1fr; gap: 20px;
+  }
+  @media (min-width: 820px) {
+    .login-grid { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 520px) {
-      .row-2 { grid-template-columns: 1fr 1fr; }
-    }
+  .panel {
+    background: var(--surface); border-radius: var(--radius); padding: 24px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+  }
+  .panel-head {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+    padding-bottom: 12px; border-bottom: 2px solid #F1F5F9;
+  }
+  .panel-icon {
+    width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+    font-size: 20px; color: #fff; flex-shrink: 0;
+  }
+  .panel-icon.emerald { background: linear-gradient(135deg, #059669, #047857); }
+  .panel-head h2 { font-size: 22px; color: var(--navy); }
+  .panel-head p { font-size: 13px; color: var(--muted); }
 
-    .promo-row {
-      display: flex;
-      gap: 8px;
-    }
-    .promo-row input { flex: 1; }
-    .btn-apply {
-      padding: 0 18px;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #1E3A8A, #2563EB);
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: opacity 0.15s;
-    }
-    .btn-apply:hover { opacity: 0.92; }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 14px; font-weight: 700; color: #1E293B; margin-bottom: 5px; }
+  .field label span.req { color: var(--crimson); }
+  .field small {
+    display: block; margin-top: 4px; font-size: 12px; color: #047857; font-weight: 600;
+  }
+  .field input, .field select {
+    width: 100%; padding: 12px 14px; font-size: 15px; font-family: inherit;
+    background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 12px; color: var(--text);
+    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+  }
+  .field input:focus, .field select:focus {
+    outline: none; background: #fff; border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+  }
+  .key-wrap { display: flex; gap: 8px; }
+  .key-wrap input { flex: 1; }
+  .toggle-key {
+    padding: 0 14px; border-radius: 12px; border: 2px solid #CBD5E1; background: #F8FAFC;
+    color: #334155; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .error-text {
+    margin-top: 10px; color: #B91C1C; font-size: 14px; font-weight: 700; text-align: center; min-height: 20px;
+  }
+  .login-help {
+    margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border);
+    font-size: 13px; color: var(--muted); text-align: center;
+  }
+  .login-help a { color: var(--blue); font-weight: 700; text-decoration: none; }
 
-    .price-box {
-      background: linear-gradient(135deg, #FEF9C3, #FEF08A);
-      border: 2px solid #F59E0B;
-      color: #78350F;
-      border-radius: 14px;
-      padding: 14px 16px;
-      text-align: center;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      margin: 14px 0;
-    }
-    .price-box.error {
-      background: #FEF2F2;
-      border-color: #EF4444;
-      color: #991B1B;
-    }
-    .price-box.success {
-      background: #ECFDF5;
-      border-color: #10B981;
-      color: #065F46;
-    }
+  .enroll-card {
+    background: linear-gradient(155deg, #0B1F4B 0%, #1E3A8A 55%, #064E3B 100%);
+    color: #fff; border: 2px solid rgba(250, 204, 21, 0.45);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .enroll-badge {
+    align-self: flex-start; background: rgba(250, 204, 21, 0.2); color: var(--gold);
+    border: 1px solid rgba(250, 204, 21, 0.55); padding: 4px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; margin-bottom: 10px;
+  }
+  .enroll-card h2 { font-size: 24px; color: #fff; margin-bottom: 6px; }
+  .enroll-desc { font-size: 14.5px; color: #E2E8F0; margin-bottom: 14px; }
+  .enroll-fee-box {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(255, 255, 255, 0.12); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+    font-size: 14.5px;
+  }
+  .enroll-fee-box code {
+    background: var(--gold); color: #0F172A; padding: 2px 7px; border-radius: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  }
+  .enroll-perks {
+    list-style: none; display: flex; flex-direction: column; gap: 7px;
+    margin-bottom: 18px; font-size: 14px; color: #F1F5F9;
+  }
+  .mentor-mini {
+    display: flex; align-items: center; gap: 10px; margin-top: 16px;
+    padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.16); font-size: 13px;
+  }
+  .mentor-mini img {
+    width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--gold); background: #fff;
+  }
+  .mentor-mini strong { display: block; color: #fff; }
+  .mentor-mini span { color: #CBD5E1; font-size: 12px; }
+  .mentor-mini a { color: var(--gold); text-decoration: none; font-weight: 700; }
 
-    .pay-box {
-      background: #F0FDF4;
-      border: 2px dashed #10B981;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .pay-title {
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 17px;
-      font-weight: 800;
-      color: #065F46;
-      margin-bottom: 10px;
-    }
-    .pay-methods {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .pay-pill {
-      background: #fff;
-      border: 1px solid #BBF7D0;
-      border-radius: 12px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .pay-pill .m-name {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .pay-pill.bkash .m-name { color: #E2136E; }
-    .pay-pill.nagad .m-name { color: #EA580C; }
-    .pay-pill .m-num {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 800;
-      color: #0F172A;
-    }
-    .copy-btn {
-      margin-top: 2px;
-      align-self: flex-start;
-      border: 1px solid #CBD5E1;
-      background: #F8FAFC;
-      color: #334155;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    .copy-btn:hover { background: #E2E8F0; }
+  .demo-block { margin-top: 30px; }
+  .block-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .block-head h2 { font-size: 23px; color: var(--navy); }
+  .block-head p { font-size: 14px; color: var(--muted); }
+  .yt-pill {
+    padding: 8px 14px; border-radius: 999px; background: #DC2626; color: #fff;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+  }
 
-    .btn-submit {
-      width: 100%;
-      padding: 14px;
-      border: 0;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #059669 0%, #047857 50%, #065F46 100%);
-      color: #fff;
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 19px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
-      transition: transform 0.15s, opacity 0.15s;
-    }
-    .btn-submit:hover { transform: translateY(-1px); }
-    .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+  /* Admission Popup Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(11, 31, 75, 0.68);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px;
+    animation: fadeIn 0.18s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    .alert-box {
-      display: none;
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: center;
-    }
-    .alert-box.show { display: block; }
-    .alert-box.ok {
-      background: #ECFDF5;
-      border: 2px solid #10B981;
-      color: #065F46;
-    }
-    .alert-box.err {
-      background: #FEF2F2;
-      border: 2px solid #EF4444;
-      color: #991B1B;
-    }
+  .modal-dialog {
+    width: 100%; max-width: 660px; max-height: 92vh;
+    background: #fff; border-radius: 22px;
+    box-shadow: 0 24px 64px rgba(11, 31, 75, 0.35);
+    border: 2px solid rgba(250, 204, 21, 0.45);
+    display: flex; flex-direction: column; overflow: hidden;
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
-    .mentor-card {
-      background: linear-gradient(145deg, #0B1F4B, #1E3A8A);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .mentor-top {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 12px;
-    }
-    .mentor-img {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--gold);
-      background: #fff;
-      flex-shrink: 0;
-    }
-    .mentor-name {
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 20px;
-      font-weight: 800;
-      color: #fff;
-    }
-    .mentor-role {
-      font-size: 13px;
-      color: var(--gold);
-      font-weight: 600;
-    }
-    .mentor-bio {
-      font-size: 14px;
-      color: #E2E8F0;
-      margin-bottom: 14px;
-    }
-    .yt-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #DC2626;
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 700;
-      text-decoration: none;
-    }
+  .modal-header {
+    background: linear-gradient(135deg, #043927 0%, #0B1F4B 100%);
+    color: #fff; padding: 16px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border-bottom: 2px solid rgba(250, 204, 21, 0.4);
+    flex-shrink: 0;
+  }
+  .modal-header-left { display: flex; align-items: center; gap: 12px; }
+  .modal-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 20px;
+    background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(250, 204, 21, 0.55);
+    flex-shrink: 0;
+  }
+  .modal-header h2 { font-size: 21px; color: #fff; }
+  .modal-header p { font-size: 12.5px; color: #CBD5E1; }
+  .modal-close {
+    width: 36px; height: 36px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.12); color: #fff;
+    font-size: 18px; font-weight: 800; cursor: pointer;
+    display: grid; place-items: center; flex-shrink: 0;
+    transition: background 0.14s;
+  }
+  .modal-close:hover { background: rgba(225, 29, 72, 0.85); }
 
-    .steps-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .steps-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      font-size: 14px;
-      color: #334155;
-    }
-    .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #EFF6FF;
-      color: var(--blue);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
+  .modal-body {
+    padding: 20px; overflow-y: auto; flex: 1;
+  }
 
-    .demo-section {
-      margin-top: 28px;
-    }
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .section-head h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--navy);
-    }
-    .section-head p {
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .demo-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 640px) {
-      .demo-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 960px) {
-      .demo-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    .demo-card {
-      background: #fff;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
-      display: flex;
-      flex-direction: column;
-    }
-    .yt-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #0F172A;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .yt-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .yt-box:hover img { transform: scale(1.03); }
-    .yt-play {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: rgba(15, 23, 42, 0.28);
-    }
-    .yt-play span {
-      width: 56px;
-      height: 40px;
-      border-radius: 12px;
-      background: #DC2626;
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
-    }
-    .yt-dur {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      background: rgba(0, 0, 0, 0.82);
-      color: #fff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .yt-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-    .demo-body {
-      padding: 12px 14px 14px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .demo-badge {
-      align-self: flex-start;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #ECFDF5;
-      color: #065F46;
-    }
-    .demo-title {
-      font-family: 'Baloo Da 2', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
+  .modal-offer-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+    background: linear-gradient(135deg, #EFF6FF, #ECFDF5);
+    border: 1px solid #BFDBFE; border-radius: 12px;
+    padding: 9px 14px; margin-bottom: 16px; font-size: 14px; color: var(--navy);
+    text-align: center;
+  }
+  .modal-offer-bar .strike { text-decoration: line-through; color: #DC2626; font-weight: 700; }
+  .modal-offer-bar .promo-tag {
+    background: var(--gold); color: #0F172A; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800; padding: 2px 8px; border-radius: 6px;
+  }
 
-    footer {
-      text-align: center;
-      padding: 26px 16px 36px;
-      color: var(--muted);
-      font-size: 13.5px;
-      border-top: 1px solid var(--border);
-      background: #fff;
-    }
-    footer a {
-      color: var(--blue);
-      font-weight: 700;
-      text-decoration: none;
-    }
+  .row-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 520px) { .row-2 { grid-template-columns: 1fr 1fr; } }
+
+  .promo-row { display: flex; gap: 8px; }
+  .promo-row input { flex: 1; }
+  .btn-apply {
+    padding: 0 18px; border: 0; border-radius: 12px;
+    background: linear-gradient(135deg, #1E3A8A, #2563EB);
+    color: #fff; font-family: inherit; font-size: 14px; font-weight: 700;
+    cursor: pointer; white-space: nowrap; transition: opacity 0.15s;
+  }
+  .btn-apply:hover { opacity: 0.92; }
+
+  .price-box {
+    background: linear-gradient(135deg, #FEF9C3, #FEF08A);
+    border: 2px solid #F59E0B; color: #78350F;
+    border-radius: 14px; padding: 13px 16px; text-align: center;
+    font-family: 'Baloo Da 2', sans-serif; font-size: 19px; font-weight: 800;
+    margin: 14px 0;
+  }
+  .price-box.error { background: #FEF2F2; border-color: #EF4444; color: #991B1B; }
+  .price-box.success { background: #ECFDF5; border-color: #10B981; color: #065F46; }
+
+  .pay-box {
+    background: #F0FDF4; border: 2px dashed #10B981;
+    border-radius: 14px; padding: 15px; margin-bottom: 16px;
+  }
+  .pay-title {
+    font-family: 'Baloo Da 2', sans-serif; font-size: 17px; font-weight: 800;
+    color: #065F46; margin-bottom: 10px;
+  }
+  .pay-methods {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;
+  }
+  .pay-pill {
+    background: #fff; border: 1px solid #BBF7D0; border-radius: 12px;
+    padding: 10px; display: flex; flex-direction: column; gap: 4px;
+  }
+  .pay-pill .m-name {
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .pay-pill.bkash .m-name { color: #E2136E; }
+  .pay-pill.nagad .m-name { color: #EA580C; }
+  .pay-pill .m-num {
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800; color: #0F172A;
+  }
+  .copy-btn {
+    margin-top: 2px; align-self: flex-start; border: 1px solid #CBD5E1;
+    background: #F8FAFC; color: #334155; font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 6px; cursor: pointer;
+  }
+  .copy-btn:hover { background: #E2E8F0; }
+
+  .btn-submit {
+    width: 100%; padding: 14px; border: 0; border-radius: 14px;
+    background: linear-gradient(90deg, #059669 0%, #047857 50%, #065F46 100%);
+    color: #fff; font-family: 'Baloo Da 2', sans-serif; font-size: 19px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 8px 20px rgba(5, 150, 105, 0.3);
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn-submit:hover { transform: translateY(-1px); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .alert-box {
+    display: none; margin-top: 14px; padding: 14px; border-radius: 14px;
+    font-size: 14.5px; font-weight: 600; text-align: center;
+  }
+  .alert-box.show { display: block; }
+  .alert-box.ok { background: #ECFDF5; border: 2px solid #10B981; color: #065F46; }
+  .alert-box.err { background: #FEF2F2; border: 2px solid #EF4444; color: #991B1B; }
+
+  .modal-steps {
+    margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border);
+  }
+  .modal-steps h4 { font-size: 15px; color: var(--navy); margin-bottom: 8px; }
+  .steps-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .steps-list li { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: #334155; }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%; background: #EFF6FF; color: var(--blue);
+    font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 12px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+
+  /* Authenticated Portal View */
+  .portal-app { display: flex; min-height: 100vh; background: var(--bg); }
+  .sidebar {
+    display: none; width: 260px; flex-shrink: 0;
+    background: linear-gradient(180deg, #043927 0%, #0B1F4B 100%);
+    color: #fff; padding: 18px 14px;
+    flex-direction: column; justify-content: space-between;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  @media (min-width: 920px) { .sidebar { display: flex; } }
+  .sidebar-brand {
+    display: flex; align-items: center; gap: 10px; padding: 4px 8px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14); margin-bottom: 14px;
+  }
+  .side-nav { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .nav-item {
+    display: flex; align-items: center; gap: 11px; width: 100%;
+    padding: 11px 14px; border: 0; border-radius: 12px; background: transparent;
+    color: #E2E8F0; font-family: inherit; font-size: 15px; font-weight: 600;
+    text-align: left; cursor: pointer; transition: background 0.15s, color 0.15s;
+  }
+  .nav-item:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+  .nav-item.active {
+    background: var(--gold); color: #0F172A; font-weight: 800;
+    box-shadow: 0 4px 14px rgba(250, 204, 21, 0.3);
+  }
+  .ni-ico { font-size: 18px; width: 22px; text-align: center; }
+  .sidebar-footer { padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  .logout-btn { color: #FCA5A5; }
+  .logout-btn:hover { background: rgba(225, 29, 72, 0.22); color: #fff; }
+
+  .portal-content { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-bottom: 76px; }
+  @media (min-width: 920px) { .portal-content { padding-bottom: 24px; } }
+
+  .portal-topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 12px 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .page-heading { font-family: 'Baloo Da 2', sans-serif; font-size: 20px; font-weight: 800; color: var(--navy); }
+  .refresh-btn {
+    padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: #F8FAFC; color: var(--navy); font-family: inherit; font-size: 13px;
+    font-weight: 700; cursor: pointer;
+  }
+  .refresh-btn:hover { background: #E2E8F0; }
+  .student-chip {
+    display: none; padding: 6px 12px; border-radius: 999px;
+    background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0;
+    font-size: 13px; font-weight: 700; max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  @media (min-width: 600px) { .student-chip { display: block; } }
+  @media (min-width: 920px) { .mobile-only { display: none !important; } }
+
+  .bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: #fff; border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: repeat(6, 1fr);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+  }
+  @media (min-width: 920px) { .bottom-nav { display: none; } }
+  .bnav-item {
+    border: 0; background: transparent; display: flex; flex-direction: column;
+    align-items: center; gap: 2px; padding: 4px 2px; color: var(--muted);
+    font-family: inherit; cursor: pointer; border-radius: 10px;
+  }
+  .bnav-item span { font-size: 18px; line-height: 1.1; }
+  .bnav-item small { font-size: 10.5px; font-weight: 700; }
+  .bnav-item.active { color: var(--emerald); background: #ECFDF5; }
+
+  .portal-main { max-width: 1060px; width: 100%; margin: 0 auto; padding: 18px 16px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .welcome-banner {
+    background: linear-gradient(135deg, #043927 0%, #0B1F4B 60%, #1D4ED8 100%);
+    color: #fff; border-radius: var(--radius); padding: 22px;
+    margin-bottom: 18px; box-shadow: var(--shadow);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .welcome-banner h2 { font-size: clamp(22px, 4vw, 28px); color: #fff; }
+  .welcome-banner h2 span { color: var(--gold); }
+  .welcome-banner p { font-size: 14px; color: #E2E8F0; margin-top: 4px; }
+  .status-pill {
+    padding: 6px 14px; border-radius: 999px; background: rgba(250, 204, 21, 0.2);
+    border: 1px solid var(--gold); color: var(--gold); font-size: 13px; font-weight: 800;
+  }
+
+  .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (min-width: 640px) { .quick-grid { grid-template-columns: repeat(4, 1fr); } }
+  .quick-btn {
+    border: 1px solid var(--border); background: #fff; border-radius: 16px;
+    padding: 16px 12px; text-align: center; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); transition: transform 0.14s, border-color 0.14s;
+    font-family: inherit;
+  }
+  .quick-btn:hover { transform: translateY(-2px); border-color: var(--emerald-light); }
+  .quick-ico {
+    width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 14px;
+    display: grid; place-items: center; font-size: 22px; color: #fff;
+  }
+  .q-red { background: linear-gradient(135deg, #E11D48, #FB7185); }
+  .q-blue { background: linear-gradient(135deg, #1D4ED8, #3B82F6); }
+  .q-green { background: linear-gradient(135deg, #059669, #10B981); }
+  .q-amber { background: linear-gradient(135deg, #D97706, #F59E0B); }
+  .quick-btn strong { display: block; font-size: 15px; color: var(--navy); }
+  .quick-btn small { font-size: 12px; color: var(--muted); }
+
+  .home-split { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 780px) { .home-split { grid-template-columns: 1.15fr 0.85fr; } }
+
+  .card {
+    background: #fff; border-radius: var(--radius); padding: 18px;
+    border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  }
+  .card-title-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+  }
+  .card-title-row h3 { font-size: 19px; color: var(--navy); }
+  .link-btn {
+    border: 0; background: transparent; color: var(--blue); font-family: inherit;
+    font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+
+  .video-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .video-card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    display: flex; flex-direction: column;
+  }
+  .yt-box {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: #0F172A; cursor: pointer; overflow: hidden;
+  }
+  .yt-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yt-play {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    background: rgba(15, 23, 42, 0.3);
+  }
+  .yt-play span {
+    width: 58px; height: 42px; border-radius: 12px; background: #DC2626; color: #fff;
+    display: grid; place-items: center; font-size: 19px; box-shadow: 0 6px 18px rgba(220, 38, 38, 0.45);
+  }
+  .yt-dur {
+    position: absolute; right: 8px; bottom: 8px; background: rgba(0, 0, 0, 0.82); color: #fff;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700;
+    padding: 2px 7px; border-radius: 6px;
+  }
+  .yt-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .video-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .date-pill {
+    align-self: flex-start; font-size: 11.5px; font-weight: 700; padding: 3px 9px;
+    border-radius: 999px; background: #ECFDF5; color: #065F46;
+  }
+  .date-pill.blue { background: #EFF6FF; color: #1D4ED8; }
+  .date-pill.amber { background: #FEF3C7; color: #92400E; }
+  .video-title { font-family: 'Baloo Da 2', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+  .chip-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 6px 11px; border-radius: 9px; font-size: 12.5px; font-weight: 700; text-decoration: none;
+  }
+  .chip-link.meet { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+  .chip-link.yt { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+  .chip-link.note { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+  .chip-link.mock { background: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+
+  .list-stack { display: flex; flex-direction: column; gap: 12px; }
+  .list-card {
+    background: #fff; border-radius: 15px; padding: 16px; border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .list-card-info { flex: 1; min-width: 200px; }
+  .list-card-info h4 { font-family: 'Baloo Da 2', sans-serif; font-size: 18px; color: var(--navy); margin-top: 4px; }
+  .list-card-info p { font-size: 14px; color: var(--muted); margin-top: 4px; white-space: pre-line; }
+
+  .notice-card {
+    background: #fff; border-radius: 15px; padding: 18px; border: 1px solid var(--border);
+    border-left: 5px solid var(--blue); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  }
+  .notice-card h4 { font-family: 'Baloo Da 2', sans-serif; font-size: 19px; color: var(--navy); margin: 6px 0; }
+  .notice-card p { font-size: 14.5px; color: #334155; white-space: pre-line; }
+
+  .empty-state {
+    text-align: center; padding: 36px 20px; background: #fff; border-radius: var(--radius);
+    border: 1px dashed #CBD5E1; color: var(--muted);
+  }
+  .empty-state .es-ico { font-size: 36px; margin-bottom: 8px; }
+  .empty-state h4 { font-size: 18px; color: var(--navy); margin-bottom: 4px; }
+
+  .admin-connect-card {
+    margin-top: 22px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 55%, #EFF6FF 100%);
+    border: 2px solid #A7F3D0; border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .admin-connect-left { display: flex; align-items: flex-start; gap: 14px; }
+  .admin-avatar {
+    width: 62px; height: 62px; border-radius: 50%; object-fit: cover;
+    border: 3px solid var(--emerald); background: #fff; flex-shrink: 0;
+  }
+  .admin-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: #065F46; color: #FACC15; font-size: 11.5px; font-weight: 800; margin-bottom: 5px;
+  }
+  .admin-connect-left h3 { font-size: 21px; color: var(--navy); }
+  .admin-role-txt { font-size: 13.5px; font-weight: 700; color: var(--emerald); margin-bottom: 6px; }
+  .admin-update-note { font-size: 14px; color: #334155; }
+  .social-btn-row { display: flex; flex-wrap: wrap; gap: 9px; }
+  .soc-btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 9px 14px; border-radius: 11px; font-family: 'Baloo Da 2', 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; font-weight: 700; color: #fff; text-decoration: none;
+    transition: transform 0.14s ease, opacity 0.14s ease;
+  }
+  .soc-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+  .soc-wa { background: #16A34A; }
+  .soc-yt { background: #DC2626; }
+  .soc-fb { background: #1877F2; }
+  .soc-ig { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); }
+  .soc-in { background: #0A66C2; }
+  .soc-mail { background: #1E293B; }
+
+  footer {
+    text-align: center; padding: 26px 16px 36px; color: var(--muted);
+    font-size: 13.5px; border-top: 1px solid var(--border); background: #fff;
+  }
+  footer a { color: var(--blue); font-weight: 700; text-decoration: none; }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <img class="brand-logo" src="https://yt3.googleusercontent.com/okadZD_ESDwkyI7E4OKD1rePI-R0C9afymytiknjtKhFeYWQlvYv0gdOo1Y_XpJROEEvlLTS8w=s900-c-k-c0x00ffffff-no-rj" alt="Explore Pakistan BD Logo">
-        <div>
-          <div class="brand-title">AMIS B2 Batch</div>
-          <div class="brand-sub">Explore Pakistan BD</div>
-        </div>
-      </a>
-      <a class="portal-btn" href="/class">
-        🎓 ক্লাস পোর্টাল (Login)
-      </a>
-    </div>
-  </header>
-
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <div class="hero-pill">🇵🇰🇧🇩 Allama Muhammad Iqbal Scholarship 2026 • Batch 2</div>
-      <h1>স্কলারশিপ ব্যাচ ভর্তি ফর্ম — <span>AMIS B2</span></h1>
-      <p class="hero-desc">
-        Verbal Reasoning, Analytical &amp; Logical Reasoning, Computer Science, General Knowledge এবং নিয়মিত Mock Test সহ সম্পূর্ণ গাইডলাইন।
-      </p>
-      <div class="offer-strip">
-        <span>রেগুলার ফি: <span class="strike">1500 Tk</span></span>
-        <span>•</span>
-        <span>Promo Code <span class="promo-tag">Hridoy500</span> ব্যবহার করলে মাত্র <strong>1000 Tk</strong>!</span>
-      </div>
-      <div class="feature-pills">
-        <span>🎥 Live &amp; Recorded Class</span>
-        <span>📝 Class Notes (PDF)</span>
-        <span>🏆 Weekly Mock Test</span>
-        <span>💬 Private WhatsApp Group</span>
-      </div>
-    </div>
-  </section>
-
-  <main class="container">
-    <div class="grid-layout">
-
-      <section class="card">
-        <div class="card-header">
-          <div class="card-icon">📝</div>
+  <div id="loginView" class="login-page">
+    <header class="pub-header">
+      <div class="pub-header-inner">
+        <a class="brand" href="/">
+          <img class="brand-logo" src="https://yt3.googleusercontent.com/okadZD_ESDwkyI7E4OKD1rePI-R0C9afymytiknjtKhFeYWQlvYv0gdOo1Y_XpJROEEvlLTS8w=s900-c-k-c0x00ffffff-no-rj" alt="Explore Pakistan BD Logo">
           <div>
-            <h2>ভর্তি ফর্ম পূরণ করুন</h2>
+            <div class="brand-title">AMIS B2 Portal</div>
+            <div class="brand-sub">Explore Pakistan BD</div>
+          </div>
+        </a>
+        <button type="button" class="cta-pill" data-open-admission>
+          🎓 পেইড ব্যাচে ভর্তি হোন
+        </button>
+      </div>
+    </header>
+
+    <section class="login-hero">
+      <div class="login-hero-inner">
+        <div class="hero-badge">🇵🇰🇧🇩 Allama Muhammad Iqbal Scholarship • Batch 2</div>
+        <h1>স্বপ্ন দেখা, <span>স্কলারশিপ জয় করা</span> আমাদের লক্ষ্য!</h1>
+        <p class="hero-sub">
+          লাইভ ক্লাস, রেকর্ডেড ভিডিও, পিডিএফ নোটস, মক টেস্ট এবং প্রতিদিনের নোটিশ—সবকিছু এক জায়গায়।
+        </p>
+      </div>
+    </section>
+
+    <main class="login-main">
+      <div class="login-grid">
+
+        <section class="panel login-card">
+          <div class="panel-head">
+            <div class="panel-icon emerald">🔐</div>
+            <div>
+              <h2>স্টুডেন্ট ক্লাস লগইন</h2>
+              <p>ইমেইলে পাওয়া Email ও Key দিয়ে প্রবেশ করুন</p>
+            </div>
+          </div>
+
+          <form id="loginForm" novalidate="">
+            <div class="field">
+              <label for="loginEmail">আপনার ইমেইল (Email)</label>
+              <input id="loginEmail" type="email" autocomplete="email" placeholder="example@gmail.com" required>
+            </div>
+            <div class="field">
+              <label for="loginKey">স্টুডেন্ট Key (যেমন: AMIS_B2_1234)</label>
+              <div class="key-wrap">
+                <input id="loginKey" type="password" autocomplete="current-password" placeholder="AMIS_B2_XXXX" required>
+                <button type="button" id="toggleKeyBtn" class="toggle-key" aria-label="Show or hide key">দেখুন</button>
+              </div>
+            </div>
+            <button type="submit" id="loginBtn" class="btn-primary full">
+              🚀 ক্লাস পোর্টালে প্রবেশ করুন (Login)
+            </button>
+            <p id="loginError" class="error-text" role="alert"></p>
+          </form>
+
+          <div class="login-help">
+            Key হারিয়ে গেলে বা লগইন সমস্যা হলে যোগাযোগ করুন:
+            ✉️ <a href="mailto:mdhridoyhossain617@gmail.com">mdhridoyhossain617@gmail.com</a> •
+            💬 <a href="https://wa.me/8801628757860" target="_blank" rel="noopener noreferrer">WhatsApp: +8801628757860</a>
+          </div>
+        </section>
+
+        <section class="panel enroll-card">
+          <div class="enroll-badge">🔥 নতুন ভর্তি চলছে — Batch 2</div>
+          <h2>পেইড ব্যাচে ভর্তি হতে চান?</h2>
+          <p class="enroll-desc">
+            এখনো ভর্তি না হয়ে থাকলে নিচের বাটনে ক্লিক করে ফর্ম পূরণ করুন এবং AMIS B2 স্পেশাল পেইড ব্যাচে যুক্ত হোন।
+          </p>
+          <div class="enroll-fee-box">
+            <span>রেগুলার ফি: <s>1500 Tk</s></span>
+            <strong>Promo: <code>Hridoy500</code> → 1000 Tk</strong>
+          </div>
+          <ul class="enroll-perks">
+            <li>✅ লাইভ ও রেকর্ডেড ক্লাস (Verbal, Analytical, CS, GK)</li>
+            <li>✅ ক্লাস-ভিত্তিক পিডিএফ নোটস ও সাপ্তাহিক মক টেস্ট</li>
+            <li>✅ প্রাইভেট WhatsApp সাপোর্ট গ্রুপ ও গাইডলাইন</li>
+          </ul>
+          <button type="button" class="btn-gold full" data-open-admission>
+            🎓 পেইড ব্যাচে ভর্তি হতে চাইলে এখানে ক্লিক করুন →
+          </button>
+          <div class="mentor-mini">
+            <img src="https://yt3.googleusercontent.com/okadZD_ESDwkyI7E4OKD1rePI-R0C9afymytiknjtKhFeYWQlvYv0gdOo1Y_XpJROEEvlLTS8w=s900-c-k-c0x00ffffff-no-rj" alt="Md Hridoy Hossain">
+            <div>
+              <strong>Md Hridoy Hossain — CEO of the Platform</strong>
+              <span>Special Contact: <a href="https://wa.me/8801628757860" target="_blank" rel="noopener noreferrer">WhatsApp +8801628757860</a></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="admin-connect-card">
+        <div class="admin-connect-left">
+          <img class="admin-avatar" src="https://yt3.googleusercontent.com/okadZD_ESDwkyI7E4OKD1rePI-R0C9afymytiknjtKhFeYWQlvYv0gdOo1Y_XpJROEEvlLTS8w=s900-c-k-c0x00ffffff-no-rj" alt="Md Hridoy Hossain">
+          <div>
+            <div class="admin-badge">⭐ Special Contact with Admin</div>
+            <h3>Md Hridoy Hossain</h3>
+            <p class="admin-role-txt">CEO of the Platform • Explore Pakistan BD</p>
+            <p class="admin-update-note">
+              🔔 স্কলারশিপ ও ব্যাচের সব নিয়মিত আপডেট পেতে <strong>Facebook Profile-এ Follow</strong> এবং <strong>YouTube Channel-এ Subscribe</strong> করে রাখুন!
+            </p>
+          </div>
+        </div>
+        <div class="social-btn-row" id="publicSocialRow">
+          <a class="soc-btn soc-wa" href="https://wa.me/8801628757860" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          <a class="soc-btn soc-yt" href="https://www.youtube.com/@explorepakistanbd" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+          <a class="soc-btn soc-fb" href="https://www.facebook.com/md.hridoy.hossain.732202/" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+          <a class="soc-btn soc-ig" href="https://www.instagram.com/mdhridoyhossain616/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+          <a class="soc-btn soc-in" href="https://www.linkedin.com/in/md-hridoy-hossain-78335926a/" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+          <a class="soc-btn soc-mail" href="mailto:mdhridoyhossain617@gmail.com">✉️ Email</a>
+        </div>
+      </section>
+
+      <section class="demo-block">
+        <div class="block-head">
+          <div>
+            <h2>🎬 Previous Batch Demo Classes</h2>
+            <p>আগের ব্যাচের আসল ক্লাস ও মক টেস্ট সলভ ভিডিও দেখে নিন</p>
+          </div>
+          <a class="yt-pill" href="https://www.youtube.com/@explorepakistanbd" target="_blank" rel="noopener noreferrer">
+            ▶ সব ভিডিও দেখুন
+          </a>
+        </div>
+        <div id="publicDemoGrid" class="video-grid">
+          <article class="video-card">
+            <div class="yt-box" data-vid="N2rVwDpuKGc" role="button" tabindex="0" aria-label="Play video: Logical Reasoning Part Solve | Scholarship &amp; Admission Preparation">
+              <img src="https://i.ytimg.com/vi/N2rVwDpuKGc/hqdefault.jpg" alt="Logical Reasoning Part Solve | Scholarship &amp; Admission Preparation" loading="lazy">
+              <div class="yt-play"><span>▶</span></div>
+              <div class="yt-dur">21:55</div>
+            </div>
+            <div class="video-body">
+              <span class="date-pill">Mock Test #06</span>
+              <h3 class="video-title">Logical Reasoning Part Solve | Scholarship &amp; Admission Preparation</h3>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="yt-box" data-vid="xaeA26NLUk0" role="button" tabindex="0" aria-label="Play video: Verbal Reasoning Class | Level 2 Preparation Bangla">
+              <img src="https://i.ytimg.com/vi/xaeA26NLUk0/hqdefault.jpg" alt="Verbal Reasoning Class | Level 2 Preparation Bangla" loading="lazy">
+              <div class="yt-play"><span>▶</span></div>
+              <div class="yt-dur">32:46</div>
+            </div>
+            <div class="video-body">
+              <span class="date-pill">Verbal Reasoning</span>
+              <h3 class="video-title">Verbal Reasoning Class | Level 2 Preparation Bangla</h3>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="yt-box" data-vid="8dnlTz0-jMc" role="button" tabindex="0" aria-label="Play video: Computer Science Class | Level 1 Preparation Bangla">
+              <img src="https://i.ytimg.com/vi/8dnlTz0-jMc/hqdefault.jpg" alt="Computer Science Class | Level 1 Preparation Bangla" loading="lazy">
+              <div class="yt-play"><span>▶</span></div>
+              <div class="yt-dur">09:58</div>
+            </div>
+            <div class="video-body">
+              <span class="date-pill">Computer Science</span>
+              <h3 class="video-title">Computer Science Class | Level 1 Preparation Bangla</h3>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="yt-box" data-vid="X6oyhRqxrMM" role="button" tabindex="0" aria-label="Play video: General Knowledge Class | Level 1 Preparation Bangla">
+              <img src="https://i.ytimg.com/vi/X6oyhRqxrMM/hqdefault.jpg" alt="General Knowledge Class | Level 1 Preparation Bangla" loading="lazy">
+              <div class="yt-play"><span>▶</span></div>
+              <div class="yt-dur">15:53</div>
+            </div>
+            <div class="video-body">
+              <span class="date-pill">General Knowledge</span>
+              <h3 class="video-title">General Knowledge Class | Level 1 Preparation Bangla</h3>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="yt-box" data-vid="kZ44mTKEqfE" role="button" tabindex="0" aria-label="Play video: Allama Muhammad Iqbal Scholarship | Recorded Class Level 3">
+              <img src="https://i.ytimg.com/vi/kZ44mTKEqfE/hqdefault.jpg" alt="Allama Muhammad Iqbal Scholarship | Recorded Class Level 3" loading="lazy">
+              <div class="yt-play"><span>▶</span></div>
+              <div class="yt-dur">1:20:56</div>
+            </div>
+            <div class="video-body">
+              <span class="date-pill">Level 3 Class</span>
+              <h3 class="video-title">Allama Muhammad Iqbal Scholarship | Recorded Class Level 3</h3>
+            </div>
+          </article>
+          <article class="video-card">
+            <div class="yt-box" data-vid="PdB8JP7icFU" role="button" tabindex="0" aria-label="Play video: Allama Iqbal Scholarship Exam | Full Syllabus &amp; Sample Questions">
+              <img src="https://i.ytimg.com/vi/PdB8JP7icFU/hqdefault.jpg" alt="Allama Iqbal Scholarship Exam | Full Syllabus &amp; Sample Questions" loading="lazy">
+              <div class="yt-play"><span>▶</span></div>
+              <div class="yt-dur">13:06</div>
+            </div>
+            <div class="video-body">
+              <span class="date-pill">Full Syllabus</span>
+              <h3 class="video-title">Allama Iqbal Scholarship Exam | Full Syllabus &amp; Sample Questions</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>AMIS B2 Scholarship Batch</strong> • Explore Pakistan BD • Md Hridoy Hossain (CEO of the Platform)</p>
+      <p style="margin-top:4px;">
+        Special Contact with Admin — Email: <a href="mailto:mdhridoyhossain617@gmail.com">mdhridoyhossain617@gmail.com</a> •
+        WhatsApp: <a href="https://wa.me/8801628757860" target="_blank" rel="noopener noreferrer">+8801628757860</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Admission Form Popup Modal -->
+  <div id="admissionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="admissionModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <div class="modal-icon">📝</div>
+          <div>
+            <h2 id="admissionModalTitle">ভর্তি ফর্ম পূরণ করুন — AMIS B2</h2>
             <p>সঠিক তথ্য ও পেমেন্ট TrxID দিয়ে ফর্ম সাবমিট করুন</p>
           </div>
+        </div>
+        <button type="button" id="closeAdmissionBtn" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-offer-bar">
+          <span>রেগুলার ফি: <span class="strike">1500 Tk</span></span>
+          <span>•</span>
+          <span>Promo Code <span class="promo-tag">Hridoy500</span> ব্যবহার করলে মাত্র <strong>1000 Tk</strong>!</span>
         </div>
 
         <form id="admissionForm" novalidate="">
@@ -775,157 +929,143 @@
             ✅ ভর্তি ফর্ম জমা দিন (Submit)
           </button>
         </form>
+
         <div id="alertBox" class="alert-box" role="alert"></div>
-      </section>
 
-      <aside>
-        <div class="mentor-card">
-          <div class="mentor-top">
-            <img class="mentor-img" src="https://yt3.googleusercontent.com/okadZD_ESDwkyI7E4OKD1rePI-R0C9afymytiknjtKhFeYWQlvYv0gdOo1Y_XpJROEEvlLTS8w=s900-c-k-c0x00ffffff-no-rj" alt="Md Hridoy Hossain — Explore Pakistan BD">
-            <div>
-              <div class="mentor-name">Md Hridoy Hossain</div>
-              <div class="mentor-role">CEO of the Platform • Explore Pakistan BD</div>
-            </div>
-          </div>
-          <p class="mentor-bio">
-            পাকিস্তানের Allama Muhammad Iqbal Scholarship পরীক্ষার সম্পূর্ণ প্রস্তুতি, লাইভ ক্লাস, নোটস ও মক টেস্ট নিয়ে সাজানো আমাদের AMIS B2 স্পেশাল ব্যাচ। সব আপডেট পেতে Facebook Profile-এ Follow ও YouTube Channel-এ Subscribe করুন!
-          </p>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <a class="yt-link-btn" style="background:#16A34A;" href="https://wa.me/8801628757860" target="_blank" rel="noopener noreferrer">
-              💬 WhatsApp: +8801628757860
-            </a>
-            <a class="yt-link-btn" href="https://www.youtube.com/@explorepakistanbd" target="_blank" rel="noopener noreferrer">
-              ▶ Subscribe YouTube
-            </a>
-            <a class="yt-link-btn" style="background:#1877F2;" href="https://www.facebook.com/md.hridoy.hossain.732202/" target="_blank" rel="noopener noreferrer">
-              📘 Follow Facebook
-            </a>
-            <a class="yt-link-btn" style="background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF);" href="https://www.instagram.com/mdhridoyhossain616/" target="_blank" rel="noopener noreferrer">
-              📸 Instagram
-            </a>
-            <a class="yt-link-btn" style="background:#0A66C2;" href="https://www.linkedin.com/in/md-hridoy-hossain-78335926a/" target="_blank" rel="noopener noreferrer">
-              💼 LinkedIn
-            </a>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-icon" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6);">📌</div>
-            <div>
-              <h2>ভর্তি হওয়ার নিয়ম</h2>
-              <p>মাত্র ৩টি সহজ ধাপে ভর্তি সম্পন্ন করুন</p>
-            </div>
-          </div>
+        <div class="modal-steps">
+          <h4>📌 ভর্তি হওয়ার নিয়ম</h4>
           <ol class="steps-list">
             <li><span class="step-num">1</span><span>Promo code <strong>Hridoy500</strong> দিয়ে Apply করুন (ফি হয়ে যাবে 1000 Tk)।</span></li>
             <li><span class="step-num">2</span><span>bKash বা Nagad নম্বরে <strong>Send Money</strong> করে Transaction ID কপি করুন।</span></li>
             <li><span class="step-num">3</span><span>ফর্ম জমা দিন। অ্যাডমিন যাচাই করলেই ইমেইলে <strong>WhatsApp গ্রুপ লিংক</strong> এবং <strong>ক্লাস পোর্টাল Key (AMIS_B2_XXXX)</strong> পেয়ে যাবেন।</span></li>
           </ol>
         </div>
-      </aside>
+      </div>
+    </div>
+  </div>
 
+  <!-- Authenticated Student Portal -->
+  <div id="portalView" class="portal-app hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <img class="brand-logo sm" src="https://yt3.googleusercontent.com/okadZD_ESDwkyI7E4OKD1rePI-R0C9afymytiknjtKhFeYWQlvYv0gdOo1Y_XpJROEEvlLTS8w=s900-c-k-c0x00ffffff-no-rj" alt="Logo">
+          <div>
+            <div class="brand-title">AMIS B2 Portal</div>
+            <div class="brand-sub">Explore Pakistan BD</div>
+          </div>
+        </div>
+        <nav class="side-nav" id="sideNav">
+          <button class="nav-item active" data-tab="home"><span class="ni-ico">🏠</span>হোম</button>
+          <button class="nav-item" data-tab="live"><span class="ni-ico">🔴</span>লাইভ ক্লাস</button>
+          <button class="nav-item" data-tab="recorded"><span class="ni-ico">🎥</span>রেকর্ডেড ক্লাস</button>
+          <button class="nav-item" data-tab="notes"><span class="ni-ico">📝</span>পিডিএফ নোটস</button>
+          <button class="nav-item" data-tab="mocks"><span class="ni-ico">🏆</span>মক টেস্ট</button>
+          <button class="nav-item" data-tab="notices"><span class="ni-ico">📢</span>নোটিশ বোর্ড</button>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <button class="nav-item logout-btn" id="logoutBtn"><span class="ni-ico">🚪</span>লগআউট</button>
+      </div>
+    </aside>
+
+    <div class="portal-content">
+      <header class="portal-topbar">
+        <div class="topbar-left">
+          <h1 class="page-heading" id="portalHeading">ড্যাশবোর্ড</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="student-chip" id="studentChip">Student</span>
+          <button class="refresh-btn" id="refreshBtn">🔄 রিফ্রেশ</button>
+          <button class="refresh-btn mobile-only" id="mobileLogoutBtn" style="color:#E11D48;">🚪 লগআউট</button>
+        </div>
+      </header>
+
+      <main class="portal-main">
+        <section class="tab-panel active" id="tab-home">
+          <div class="welcome-banner">
+            <div>
+              <h2>স্বাগতম, <span id="welcomeName">শিক্ষার্থী</span>!</h2>
+              <p>Allama Muhammad Iqbal Scholarship 2026 — Batch 2 ক্লাস পোর্টাল</p>
+            </div>
+            <div class="status-pill">✅ Verified Student</div>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-btn" data-go="live"><div class="quick-ico q-red">🔴</div><strong>লাইভ ক্লাস</strong><small id="cntLive">0 টি</small></button>
+            <button class="quick-btn" data-go="recorded"><div class="quick-ico q-blue">🎥</div><strong>রেকর্ডেড ক্লাস</strong><small id="cntRec">0 টি</small></button>
+            <button class="quick-btn" data-go="notes"><div class="quick-ico q-green">📝</div><strong>পিডিএফ নোটস</strong><small id="cntNotes">0 টি</small></button>
+            <button class="quick-btn" data-go="mocks"><div class="quick-ico q-amber">🏆</div><strong>মক টেস্ট</strong><small id="cntMocks">0 টি</small></button>
+          </div>
+          <div class="home-split">
+            <div class="card">
+              <div class="card-title-row"><h3>📢 সর্বশেষ নোটিশ</h3><button class="link-btn" data-go="notices">সব দেখুন →</button></div>
+              <div id="homeNotices" class="list-stack"></div>
+            </div>
+            <div class="card">
+              <div class="card-title-row"><h3>🔴 আসন্ন / লাইভ ক্লাস</h3><button class="link-btn" data-go="live">সব দেখুন →</button></div>
+              <div id="homeLive" class="list-stack"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-live"><div id="liveList" class="list-stack"></div></section>
+        <section class="tab-panel" id="tab-recorded"><div id="recordedList" class="video-grid"></div></section>
+        <section class="tab-panel" id="tab-notes"><div id="notesList" class="list-stack"></div></section>
+        <section class="tab-panel" id="tab-mocks"><div id="mocksList" class="list-stack"></div></section>
+        <section class="tab-panel" id="tab-notices"><div id="noticesList" class="list-stack"></div></section>
+      </main>
     </div>
 
-    <section class="demo-section">
-      <div class="section-head">
-        <div>
-          <h2>🎬 Previous Batch Demo Classes</h2>
-          <p>আগের ব্যাচের কিছু ফ্রি ডেমো ক্লাস দেখে নিন — ভর্তি হওয়ার আগেই ক্লাসের মান যাচাই করুন</p>
-        </div>
-      </div>
-      <div class="demo-grid" id="demoGrid">
-        <article class="demo-card">
-          <div class="yt-box" data-vid="N2rVwDpuKGc" role="button" tabindex="0" aria-label="Play Mock Test #06 | Logical Reasoning Part Solve">
-            <img src="https://i.ytimg.com/vi/N2rVwDpuKGc/hqdefault.jpg" alt="Mock Test #06 | Logical Reasoning Part Solve" loading="lazy">
-            <div class="yt-play"><span>▶</span></div>
-            <div class="yt-dur">21:55</div>
-          </div>
-          <div class="demo-body">
-            <span class="demo-badge">Mock Test Solve</span>
-            <h3 class="demo-title">Mock Test #06 | Logical Reasoning Part Solve</h3>
-          </div>
-        </article>
-        <article class="demo-card">
-          <div class="yt-box" data-vid="xaeA26NLUk0" role="button" tabindex="0" aria-label="Play Verbal Reasoning Class | Level 2 Preparation Bangla">
-            <img src="https://i.ytimg.com/vi/xaeA26NLUk0/hqdefault.jpg" alt="Verbal Reasoning Class | Level 2 Preparation Bangla" loading="lazy">
-            <div class="yt-play"><span>▶</span></div>
-            <div class="yt-dur">32:46</div>
-          </div>
-          <div class="demo-body">
-            <span class="demo-badge">Verbal Reasoning</span>
-            <h3 class="demo-title">Verbal Reasoning Class | Level 2 Preparation Bangla</h3>
-          </div>
-        </article>
-        <article class="demo-card">
-          <div class="yt-box" data-vid="8dnlTz0-jMc" role="button" tabindex="0" aria-label="Play Computer Science Class | Level 1 Preparation Bangla">
-            <img src="https://i.ytimg.com/vi/8dnlTz0-jMc/hqdefault.jpg" alt="Computer Science Class | Level 1 Preparation Bangla" loading="lazy">
-            <div class="yt-play"><span>▶</span></div>
-            <div class="yt-dur">09:58</div>
-          </div>
-          <div class="demo-body">
-            <span class="demo-badge">Computer Science</span>
-            <h3 class="demo-title">Computer Science Class | Level 1 Preparation Bangla</h3>
-          </div>
-        </article>
-        <article class="demo-card">
-          <div class="yt-box" data-vid="X6oyhRqxrMM" role="button" tabindex="0" aria-label="Play General Knowledge Class | Level 1 Preparation Bangla">
-            <img src="https://i.ytimg.com/vi/X6oyhRqxrMM/hqdefault.jpg" alt="General Knowledge Class | Level 1 Preparation Bangla" loading="lazy">
-            <div class="yt-play"><span>▶</span></div>
-            <div class="yt-dur">15:53</div>
-          </div>
-          <div class="demo-body">
-            <span class="demo-badge">General Knowledge</span>
-            <h3 class="demo-title">General Knowledge Class | Level 1 Preparation Bangla</h3>
-          </div>
-        </article>
-        <article class="demo-card">
-          <div class="yt-box" data-vid="kZ44mTKEqfE" role="button" tabindex="0" aria-label="Play Level 3 Special Recorded Class | Preparation Bangla">
-            <img src="https://i.ytimg.com/vi/kZ44mTKEqfE/hqdefault.jpg" alt="Level 3 Special Recorded Class | Preparation Bangla" loading="lazy">
-            <div class="yt-play"><span>▶</span></div>
-            <div class="yt-dur">1:20:56</div>
-          </div>
-          <div class="demo-body">
-            <span class="demo-badge">Recorded Class</span>
-            <h3 class="demo-title">Level 3 Special Recorded Class | Preparation Bangla</h3>
-          </div>
-        </article>
-        <article class="demo-card">
-          <div class="yt-box" data-vid="PdB8JP7icFU" role="button" tabindex="0" aria-label="Play Allama Iqbal Scholarship Full Syllabus &amp; Sample Questions">
-            <img src="https://i.ytimg.com/vi/PdB8JP7icFU/hqdefault.jpg" alt="Allama Iqbal Scholarship Full Syllabus &amp; Sample Questions" loading="lazy">
-            <div class="yt-play"><span>▶</span></div>
-            <div class="yt-dur">13:06</div>
-          </div>
-          <div class="demo-body">
-            <span class="demo-badge">Syllabus Guide</span>
-            <h3 class="demo-title">Allama Iqbal Scholarship Full Syllabus &amp; Sample Questions</h3>
-          </div>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>AMIS B2 Scholarship Batch</strong> • Explore Pakistan BD • Md Hridoy Hossain (CEO of the Platform)</p>
-    <p style="margin-top:4px;">
-      Special Contact with Admin — Email: <a href="mailto:mdhridoyhossain617@gmail.com">mdhridoyhossain617@gmail.com</a> •
-      WhatsApp: <a href="https://wa.me/8801628757860" target="_blank" rel="noopener noreferrer">+8801628757860</a>
-    </p>
-  </footer>
+    <nav class="bottom-nav">
+      <button class="bnav-item active" data-tab="home"><span>🏠</span><small>হোম</small></button>
+      <button class="bnav-item" data-tab="live"><span>🔴</span><small>লাইভ</small></button>
+      <button class="bnav-item" data-tab="recorded"><span>🎥</span><small>ভিডিও</small></button>
+      <button class="bnav-item" data-tab="notes"><span>📝</span><small>নোটস</small></button>
+      <button class="bnav-item" data-tab="mocks"><span>🏆</span><small>মক</small></button>
+      <button class="bnav-item" data-tab="notices"><span>📢</span><small>নোটিশ</small></button>
+    </nav>
+  </div>
 
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("page") === "class") {
-        window.location.replace("/class");
-        return;
+      /* ===== Admission Popup Modal Logic ===== */
+      const admissionModal = document.getElementById("admissionModal");
+      const closeAdmissionBtn = document.getElementById("closeAdmissionBtn");
+
+      function openAdmissionModal() {
+        admissionModal.classList.remove("hidden");
+        document.body.classList.add("modal-open");
+      }
+      function closeAdmissionModal() {
+        admissionModal.classList.add("hidden");
+        document.body.classList.remove("modal-open");
       }
 
+      document.querySelectorAll("[data-open-admission]").forEach((btn) => {
+        btn.addEventListener("click", openAdmissionModal);
+      });
+      closeAdmissionBtn.addEventListener("click", closeAdmissionModal);
+      admissionModal.addEventListener("click", (e) => {
+        if (e.target === admissionModal) closeAdmissionModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !admissionModal.classList.contains("hidden")) {
+          closeAdmissionModal();
+        }
+      });
+
+      // Auto-open popup if ?enroll=1 or #admission
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get("enroll") === "1" || window.location.hash === "#admission") {
+        openAdmissionModal();
+      }
+
+      /* ===== Admission Form Logic (Inside Popup) ===== */
       const DEFAULT_FEE = 1500;
       let currentFee = DEFAULT_FEE;
       let appliedCode = "";
 
-      const form = document.getElementById("admissionForm");
+      const admForm = document.getElementById("admissionForm");
       const codeInput = document.getElementById("code");
       const applyBtn = document.getElementById("applyBtn");
       const priceBox = document.getElementById("priceBox");
@@ -948,28 +1088,6 @@
           const old = btn.textContent;
           btn.textContent = "কপি হয়েছে ✓";
           setTimeout(() => { btn.textContent = old; }, 1600);
-        });
-      });
-
-      document.querySelectorAll("#demoGrid .yt-box").forEach((box) => {
-        const vid = box.getAttribute("data-vid");
-        if (!vid) return;
-        const play = () => {
-          if (box.querySelector("iframe")) return;
-          const iframe = document.createElement("iframe");
-          iframe.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&rel=0";
-          iframe.title = box.getAttribute("aria-label") || "Demo Class Video";
-          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-          iframe.allowFullscreen = true;
-          box.innerHTML = "";
-          box.appendChild(iframe);
-        };
-        box.addEventListener("click", play);
-        box.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            play();
-          }
         });
       });
 
@@ -1042,7 +1160,7 @@
         alertBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
 
-      form.addEventListener("submit", async (e) => {
+      admForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         alertBox.className = "alert-box";
 
@@ -1087,16 +1205,13 @@
               data.message ||
                 "✅ আপনার ভর্তি ফর্ম সফলভাবে জমা হয়েছে! অ্যাডমিন যাচাই করে শীঘ্রই ইমেইলে WhatsApp গ্রুপ লিংক ও ক্লাস পোর্টাল Key পাঠিয়ে দেবেন।"
             );
-            form.reset();
+            admForm.reset();
             currentFee = DEFAULT_FEE;
             appliedCode = "";
             priceBox.className = "price-box";
             priceBox.textContent = "পেমেন্ট করতে হবে: " + DEFAULT_FEE + " Tk";
           } else {
-            showAlert(
-              "err",
-              (data && data.message) || "ফর্ম জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।"
-            );
+            showAlert("err", (data && data.message) || "ফর্ম জমা দিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
           }
         } catch {
           showAlert("err", "ইন্টারনেট বা সার্ভার সমস্যা হয়েছে। একটু পরে আবার চেষ্টা করুন।");
@@ -1104,6 +1219,241 @@
           submitBtn.disabled = false;
           submitBtn.textContent = oldText;
         }
+      });
+
+      /* ===== Class Portal Login & Dashboard Logic ===== */
+      const loginView = document.getElementById("loginView");
+      const portalView = document.getElementById("portalView");
+      const loginForm = document.getElementById("loginForm");
+      const loginEmail = document.getElementById("loginEmail");
+      const loginKey = document.getElementById("loginKey");
+      const toggleKeyBtn = document.getElementById("toggleKeyBtn");
+      const loginBtn = document.getElementById("loginBtn");
+      const loginError = document.getElementById("loginError");
+
+      toggleKeyBtn.addEventListener("click", () => {
+        const isPwd = loginKey.type === "password";
+        loginKey.type = isPwd ? "text" : "password";
+        toggleKeyBtn.textContent = isPwd ? "লুকান" : "দেখুন";
+      });
+
+      document.querySelectorAll("#publicDemoGrid .yt-box").forEach((box) => {
+        const vid = box.getAttribute("data-vid");
+        if (!vid) return;
+        const play = () => {
+          if (box.querySelector("iframe")) return;
+          const iframe = document.createElement("iframe");
+          iframe.src = "https://www.youtube.com/embed/" + vid + "?autoplay=1&rel=0";
+          iframe.title = box.getAttribute("aria-label") || "Demo Class Video";
+          iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.allowFullscreen = true;
+          box.innerHTML = "";
+          box.appendChild(iframe);
+        };
+        box.addEventListener("click", play);
+        box.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            play();
+          }
+        });
+      });
+
+      function escapeHtml(s) {
+        return String(s || "").replace(/[&<>"']/g, (m) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[m]);
+      }
+
+      function renderEmpty(el, msg) {
+        el.innerHTML = '<div class="empty-state"><div class="es-ico">📭</div><h4>' + escapeHtml(msg) + '</h4></div>';
+      }
+
+      function renderPortal(data) {
+        const studentName = (data.student && data.student.name) || data.name || "শিক্ষার্থী";
+        document.getElementById("welcomeName").textContent = studentName;
+        document.getElementById("studentChip").textContent = studentName;
+
+        const live = data.liveClasses || data.live || [];
+        const recorded = data.recordedClasses || data.recorded || [];
+        const notes = data.notes || [];
+        const mocks = data.mocks || data.mockTests || [];
+        const notices = data.notices || [];
+
+        document.getElementById("cntLive").textContent = live.length + " টি";
+        document.getElementById("cntRec").textContent = recorded.length + " টি";
+        document.getElementById("cntNotes").textContent = notes.length + " টি";
+        document.getElementById("cntMocks").textContent = mocks.length + " টি";
+
+        const liveHtml = (arr) => arr.map((c) => `
+          <div class="list-card">
+            <div class="list-card-info">
+              <span class="date-pill">${escapeHtml(c.date || c.time || "Live")}</span>
+              <h4>${escapeHtml(c.title || c.topic)}</h4>
+              <p>${escapeHtml(c.desc || c.description || "")}</p>
+            </div>
+            ${c.link ? `<a class="chip-link meet" href="${escapeHtml(c.link)}" target="_blank" rel="noopener noreferrer">🎥 Join Class</a>` : ""}
+          </div>
+        `).join("");
+
+        const liveEl = document.getElementById("liveList");
+        const homeLiveEl = document.getElementById("homeLive");
+        if (live.length) {
+          liveEl.innerHTML = liveHtml(live);
+          homeLiveEl.innerHTML = liveHtml(live.slice(0, 3));
+        } else {
+          renderEmpty(liveEl, "এই মুহূর্তে কোনো লাইভ ক্লাস নেই");
+          renderEmpty(homeLiveEl, "কোনো আসন্ন লাইভ ক্লাস নেই");
+        }
+
+        const recEl = document.getElementById("recordedList");
+        if (recorded.length) {
+          recEl.innerHTML = recorded.map((v) => `
+            <article class="video-card">
+              <div class="video-body">
+                <span class="date-pill blue">${escapeHtml(v.date || v.subject || "Recorded")}</span>
+                <h3 class="video-title">${escapeHtml(v.title)}</h3>
+                <div class="chip-row">
+                  ${v.link ? `<a class="chip-link yt" href="${escapeHtml(v.link)}" target="_blank" rel="noopener noreferrer">▶ Watch Video</a>` : ""}
+                  ${v.note ? `<a class="chip-link note" href="${escapeHtml(v.note)}" target="_blank" rel="noopener noreferrer">📝 PDF Note</a>` : ""}
+                </div>
+              </div>
+            </article>
+          `).join("");
+        } else {
+          renderEmpty(recEl, "কোনো রেকর্ডেড ক্লাস পাওয়া যায়নি");
+        }
+
+        const notesEl = document.getElementById("notesList");
+        if (notes.length) {
+          notesEl.innerHTML = notes.map((n) => `
+            <div class="list-card">
+              <div class="list-card-info">
+                <span class="date-pill blue">${escapeHtml(n.date || n.subject || "PDF")}</span>
+                <h4>${escapeHtml(n.title)}</h4>
+              </div>
+              ${n.link ? `<a class="chip-link note" href="${escapeHtml(n.link)}" target="_blank" rel="noopener noreferrer">📥 Open Note</a>` : ""}
+            </div>
+          `).join("");
+        } else {
+          renderEmpty(notesEl, "কোনো পিডিএফ নোটস পাওয়া যায়নি");
+        }
+
+        const mocksEl = document.getElementById("mocksList");
+        if (mocks.length) {
+          mocksEl.innerHTML = mocks.map((m) => `
+            <div class="list-card">
+              <div class="list-card-info">
+                <span class="date-pill amber">${escapeHtml(m.date || "Mock Test")}</span>
+                <h4>${escapeHtml(m.title)}</h4>
+              </div>
+              ${m.link ? `<a class="chip-link mock" href="${escapeHtml(m.link)}" target="_blank" rel="noopener noreferrer">🏆 Start Test</a>` : ""}
+            </div>
+          `).join("");
+        } else {
+          renderEmpty(mocksEl, "কোনো মক টেস্ট পাওয়া যায়নি");
+        }
+
+        const noticeHtml = (arr) => arr.map((n) => `
+          <div class="notice-card">
+            <span class="date-pill">${escapeHtml(n.date || "Notice")}</span>
+            <h4>${escapeHtml(n.title)}</h4>
+            <p>${escapeHtml(n.body || n.message || "")}</p>
+          </div>
+        `).join("");
+
+        const noticesEl = document.getElementById("noticesList");
+        const homeNoticesEl = document.getElementById("homeNotices");
+        if (notices.length) {
+          noticesEl.innerHTML = noticeHtml(notices);
+          homeNoticesEl.innerHTML = noticeHtml(notices.slice(0, 3));
+        } else {
+          renderEmpty(noticesEl, "কোনো নোটিশ নেই");
+          renderEmpty(homeNoticesEl, "কোনো নোটিশ নেই");
+        }
+
+        loginView.classList.add("hidden");
+        portalView.classList.remove("hidden");
+      }
+
+      const tabTitles = {
+        home: "ড্যাশবোর্ড",
+        live: "🔴 লাইভ ক্লাস",
+        recorded: "🎥 রেকর্ডেড ক্লাস",
+        notes: "📝 পিডিএফ নোটস",
+        mocks: "🏆 মক টেস্ট",
+        notices: "📢 নোটিশ বোর্ড",
+      };
+
+      function switchTab(tab) {
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        const target = document.getElementById("tab-" + tab);
+        if (target) target.classList.add("active");
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-tab") === tab);
+        });
+        document.getElementById("portalHeading").textContent = tabTitles[tab] || "ড্যাশবোর্ড";
+      }
+
+      document.querySelectorAll("[data-tab]").forEach((b) => {
+        b.addEventListener("click", () => switchTab(b.getAttribute("data-tab")));
+      });
+      document.querySelectorAll("[data-go]").forEach((b) => {
+        b.addEventListener("click", () => switchTab(b.getAttribute("data-go")));
+      });
+
+      function logout() {
+        sessionStorage.removeItem("amis_session");
+        portalView.classList.add("hidden");
+        loginView.classList.remove("hidden");
+      }
+      document.getElementById("logoutBtn").addEventListener("click", logout);
+      document.getElementById("mobileLogoutBtn").addEventListener("click", logout);
+
+      async function doLogin(email, key) {
+        loginError.textContent = "";
+        loginBtn.disabled = true;
+        const old = loginBtn.textContent;
+        loginBtn.textContent = "যাচাই করা হচ্ছে...";
+
+        try {
+          const res = await fetch("/api/apps-script", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "loginPortal", email, key }),
+          });
+          const data = await res.json();
+          if (data && data.ok) {
+            sessionStorage.setItem("amis_session", JSON.stringify({ email, key }));
+            renderPortal(data);
+          } else {
+            loginError.textContent =
+              (data && data.message) || "ইমেইল অথবা স্টুডেন্ট Key সঠিক নয়!";
+          }
+        } catch {
+          loginError.textContent = "সার্ভারের সাথে সংযোগ করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = old;
+        }
+      }
+
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const email = loginEmail.value.trim();
+        const key = loginKey.value.trim();
+        if (!email || !key) {
+          loginError.textContent = "দয়া করে ইমেইল এবং স্টুডেন্ট Key উভয়ই লিখুন।";
+          return;
+        }
+        doLogin(email, key);
+      });
+
+      document.getElementById("refreshBtn").addEventListener("click", () => {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("amis_session") || "null");
+          if (saved && saved.email && saved.key) doLogin(saved.email, saved.key);
+        } catch {}
       });
     })();
   </script>
