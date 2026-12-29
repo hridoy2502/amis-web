@@ -1,5 +1,5 @@
 const DEFAULT_APPS_SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxOLehyI16xp7eePI51quGVJSTjQe7gklYJ2rbwgxjIzpm57nVO5CMk1XxGmjoE3PZwRw/exec";
+  "https://script.google.com/macros/s/AKfycbyMBMx58HW_6LfHjlSBohYZ8NeDSfQ3eG769WHdZs1iko7NWkTt7fWzgJJjx4bhcH37aQ/exec";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
